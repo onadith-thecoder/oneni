@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-navy: #171C27;
+  --color-brand-gold: #D9A441; /* replace with the exact star hex from Figma */
+}
