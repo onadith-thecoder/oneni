@@ -13,11 +13,20 @@ return new class extends Migration
     {
         Schema::create('users', function (Blueprint $table) {
             $table->id();
-            $table->string('name');
+            $table->foreignId('role_id')->constrained('roles');
+            $table->string('first_name', 60);
+            $table->string('last_name', 60);
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->rememberToken();
+            $table->string('institution_name');
+            $table->enum('institution_type', ['school', 'university', 'company']);
+            $table->string('profile_photo_path')->nullable();
+            $table->enum('account_status', ['pending', 'approved', 'rejected', 'suspended'])->default('pending');
+            $table->foreignId('reviewed_by')->nullable()->constrained('users')->nullOnDelete();
+            $table->timestamp('reviewed_at')->nullable();
+            $table->text('rejection_reason')->nullable();
+            $table->timestamp('consent_accepted_at')->nullable();
             $table->timestamps();
         });
 
