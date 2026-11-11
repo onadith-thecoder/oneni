@@ -9,13 +9,15 @@ use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Sanctum\HasApiTokens;
 
-#[Fillable(['name', 'email', 'password'])]
+#[Fillable(['first_name', 'last_name', 'email', 'password',
+'institution_name', 'institution_type', 'profile_photo_path'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
-    use HasFactory, Notifiable;
+    use HasApiTokens, HasFactory, Notifiable;
 
     /**
      * Get the attributes that should be cast.
@@ -26,7 +28,30 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            'consent_accepted_at' => 'datetime',
             'password' => 'hashed',
         ];
     }
+
+    public function role()
+    { 
+        return $this->belongsTo(Role::class);
+    }
+    public function documents()
+    { 
+        return $this->hasMany(VerificationDocument::class);
+    }
+    public function ownedRooms()
+    { 
+        return $this->hasMany(Room::class, 'supervisor_id');
+    }
+    public function joinedRooms()
+    {
+        return $this->belongsToMany(Room::class, 'room_members')->withPivot('joined_at');
+    }
+    public function posts()
+    { 
+        return $this->hasMany(Post::class, 'author_id');
+    }
+
 }
