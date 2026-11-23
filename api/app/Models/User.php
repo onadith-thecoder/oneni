@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Casts\Attribute;
 
 #[Fillable(['first_name', 'last_name', 'email', 'password',
 'institution_name', 'institution_type', 'profile_photo_path'])]
@@ -52,6 +53,10 @@ class User extends Authenticatable
     public function posts()
     { 
         return $this->hasMany(Post::class, 'author_id');
+    }
+    protected function displayName(): Attribute
+    {
+        return Attribute::get(fn () => $this->first_name.' '.mb_substr($this->last_name, 0, 1).'.');
     }
 
 }
