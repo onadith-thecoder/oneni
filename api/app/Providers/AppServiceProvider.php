@@ -9,6 +9,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Auth\Notifications\ResetPassword;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -35,5 +36,17 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(5)->by(Str::lower((string) $r->input('email')).'|'.$r->ip()),
             Limit::perMinute(30)->by($r->ip()),
         ]);
+
+        // Password reset links point at the React app (built later)
+        ResetPassword::createUrlUsing(fn ($user, string $token) => config('app.frontend_url')
+            .'/reset-password?token='.$token.'&email='.urlencode($user->getEmailForPasswordReset()));
+
+        RateLimiter::for('password-reset', fn (Request $r) => [
+            Limit::perMinute(3)->by(Str::lower((string) $r->input('email')).'|'.$r->ip()),
+            Limit::perHour(10)->by($r->ip()),
+        ]);
+        RateLimiter::for('verification-email', fn (Request $r) => Limit::perMinute(3)->by($r->user()?->id ?: $r->ip()));
+        RateLimiter::for('change-password', fn (Request $r) => Limit::perMinute(5)->by($r->user()?->id ?: $r->ip()));
+        RateLimiter::for('document-upload', fn (Request $r) => Limit::perMinute(10)->by($r->user()?->id ?: $r->ip()));
     }
 }

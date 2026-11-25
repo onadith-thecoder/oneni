@@ -31,6 +31,11 @@ class AuthController extends Controller
         $user->save();
 
         Audit::log('user.registered', $user, $user);
+        try {
+                $user->sendEmailVerificationNotification();
+            } catch (\Throwable $e) {
+                report($e); // registration still succeeds; the user can request a new link
+            }
 
         return $this->tokenResponse($user, 201);
     }
