@@ -10,39 +10,69 @@ use App\Http\Controllers\Api\JoinRoomController;
 use App\Http\Controllers\Api\RoomApprovedEmailController;
 use App\Http\Controllers\Api\RoomController;
 use App\Http\Controllers\Api\RoomMemberController;
+use App\Http\Controllers\Api\PaperSubmissionController;
+use App\Http\Controllers\Api\PostController;
+use App\Http\Controllers\Api\PostFileController;
+use App\Http\Controllers\Api\PostVersionController;
 
 Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok']));
 
-// Public
-Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register');
-Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
-Route::post('/forgot-password', [PasswordController::class, 'forgot'])->middleware('throttle:password-reset');
-Route::post('/reset-password', [PasswordController::class, 'reset'])->middleware('throttle:password-reset');
-Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
-    ->middleware(['signed', 'throttle:6,1'])
-    ->name('verification.verify');
+    // Public
+        Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register');
+        Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+        Route::post('/forgot-password', [PasswordController::class, 'forgot'])->middleware('throttle:password-reset');
+        Route::post('/reset-password', [PasswordController::class, 'reset'])->middleware('throttle:password-reset');
+        Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+            ->middleware(['signed', 'throttle:6,1'])
+            ->name('verification.verify');
 
-// Logged in (pending, rejected and approved users; suspended users are blocked)
-Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
-    Route::post('/logout', [AuthController::class, 'logout']);
-    Route::get('/me', [AuthController::class, 'me']);
-    Route::post('/change-password', [PasswordController::class, 'change'])->middleware('throttle:change-password');
-    Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
-        ->middleware('throttle:verification-email');
+    // Files: only reachable through short-lived signed links that the API hands to authorised viewers
+        Route::middleware(['signed', 'throttle:60,1'])->group(function () {
+            Route::get('/files/post-images/{image}', [PostFileController::class, 'image'])->name('post-files.image');
+            Route::get('/files/post-versions/{version}/abstract', [PostFileController::class, 'abstract'])->name('post-files.abstract');
+        });
 
-    Route::get('/documents/requirements', [DocumentController::class, 'requirements']);
-    Route::get('/documents', [DocumentController::class, 'index']);
-    Route::post('/documents', [DocumentController::class, 'store'])->middleware('throttle:document-upload');
+    // Logged in (pending, rejected and approved users; suspended users are blocked)
+        Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
+        Route::post('/logout', [AuthController::class, 'logout']);
+        Route::get('/me', [AuthController::class, 'me']);
+        Route::post('/change-password', [PasswordController::class, 'change'])->middleware('throttle:change-password');
+        Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
+            ->middleware('throttle:verification-email');
+
+        Route::get('/documents/requirements', [DocumentController::class, 'requirements']);
+        Route::get('/documents', [DocumentController::class, 'index']);
+        Route::post('/documents', [DocumentController::class, 'store'])->middleware('throttle:document-upload');
 
     // Approved users only
-    Route::middleware('approved')->group(function () {
-        // TEMPORARY role probes. Removed in Phase 9.
-        Route::get('/probe/admin', fn () => ['ok' => true])->middleware('role:admin');
-        Route::get('/probe/supervisor', fn () => ['ok' => true])->middleware('role:supervisor');
-        Route::get('/probe/student', fn () => ['ok' => true])->middleware('role:student');
-        Route::get('/probe/industry-expert', fn () => ['ok' => true])->middleware('role:industry_expert');
+        Route::middleware('approved')->group(function () {
+            // TEMPORARY role probes. Removed in Phase 9.
+            Route::get('/probe/admin', fn () => ['ok' => true])->middleware('role:admin');
+            Route::get('/probe/supervisor', fn () => ['ok' => true])->middleware('role:supervisor');
+            Route::get('/probe/student', fn () => ['ok' => true])->middleware('role:student');
+            Route::get('/probe/industry-expert', fn () => ['ok' => true])->middleware('role:industry_expert');
 
-        // Rooms
+            // Posts, versions and paper log
+            Route::middleware('role:supervisor,student')->group(function () {
+                Route::get('/rooms/{room}/posts', [PostController::class, 'index']);
+                Route::get('/posts/{post}', [PostController::class, 'show']);
+                Route::get('/posts/{post}/versions', [PostVersionController::class, 'index']);
+                Route::get('/posts/{post}/paper-submissions', [PaperSubmissionController::class, 'index']);
+            });
+
+            Route::middleware('role:student')->group(function () {
+                Route::post('/rooms/{room}/posts', [PostController::class, 'store'])->middleware('throttle:post-create');
+                Route::post('/posts/{post}/versions', [PostVersionController::class, 'store'])->middleware('throttle:post-create');
+                Route::post('/posts/{post}/paper', [PaperSubmissionController::class, 'store'])->middleware('throttle:paper-email');
+            });
+
+            Route::middleware('role:supervisor')->group(function () {
+                Route::get('/rooms/{room}/pending-versions', [PostVersionController::class, 'pending']);
+                Route::post('/posts/{post}/versions/{version}/approve', [PostVersionController::class, 'approve']);
+                Route::post('/posts/{post}/versions/{version}/reject', [PostVersionController::class, 'reject']);
+            });
+
+    // Rooms
         Route::post('/rooms/join', JoinRoomController::class)->middleware(['role:student', 'throttle:join-room']);
 
         Route::middleware('role:supervisor,student')->group(function () {

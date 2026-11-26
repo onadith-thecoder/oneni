@@ -4,29 +4,14 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
 
-class PostVersion extends Model
+class PostImage extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['title', 'short_description'];
+    protected $fillable = [];
 
-    protected $casts = [
-        'submitted_at' => 'datetime',
-        'reviewed_at' => 'datetime',
-    ];
-
-    public function post()
+    public function version()
     {
-        return $this->belongsTo(Post::class);
-    }
-
-    public function images()
-    {
-        return $this->hasMany(PostImage::class)->orderBy('sort_order');
-    }
-
-    public function reviewer()
-    {
-        return $this->belongsTo(User::class, 'reviewed_by');
+        return $this->belongsTo(PostVersion::class, 'post_version_id');
     }
 }

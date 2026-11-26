@@ -54,5 +54,14 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(10)->by('min|'.($r->user()?->id ?: $r->ip())),
             Limit::perHour(50)->by('hour|'.($r->user()?->id ?: $r->ip())),
         ]);
+
+        RateLimiter::for('post-create', fn (Request $r) => [
+            Limit::perMinute(5)->by('min|'.($r->user()?->id ?: $r->ip())),
+            Limit::perHour(30)->by('hour|'.($r->user()?->id ?: $r->ip())),
+        ]);
+        RateLimiter::for('paper-email', fn (Request $r) => [
+            Limit::perMinute(2)->by('min|'.($r->user()?->id ?: $r->ip())),
+            Limit::perHour(10)->by('hour|'.($r->user()?->id ?: $r->ip())),
+        ]);
     }
 }

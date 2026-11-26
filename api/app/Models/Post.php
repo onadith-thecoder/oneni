@@ -28,6 +28,11 @@ class Post extends Model
         return $this->belongsTo(PostVersion::class, 'current_version_id');
     }
 
+    public function pendingVersion()
+    {
+        return $this->hasOne(PostVersion::class)->where('status', 'submitted');
+    }
+
     public function comments()
     {
         return $this->hasMany(Comment::class);
