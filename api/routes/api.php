@@ -6,6 +6,10 @@ use App\Http\Controllers\Api\DocumentController;
 use App\Http\Controllers\Api\EmailVerificationController;
 use App\Http\Controllers\Api\PasswordController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\JoinRoomController;
+use App\Http\Controllers\Api\RoomApprovedEmailController;
+use App\Http\Controllers\Api\RoomController;
+use App\Http\Controllers\Api\RoomMemberController;
 
 Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok']));
 
@@ -37,6 +41,28 @@ Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
         Route::get('/probe/supervisor', fn () => ['ok' => true])->middleware('role:supervisor');
         Route::get('/probe/student', fn () => ['ok' => true])->middleware('role:student');
         Route::get('/probe/industry-expert', fn () => ['ok' => true])->middleware('role:industry_expert');
+
+        // Rooms
+        Route::post('/rooms/join', JoinRoomController::class)->middleware(['role:student', 'throttle:join-room']);
+
+        Route::middleware('role:supervisor,student')->group(function () {
+            Route::get('/rooms', [RoomController::class, 'index']);
+            Route::get('/rooms/{room}', [RoomController::class, 'show']);
+            Route::get('/rooms/{room}/members', [RoomMemberController::class, 'index']);
+        });
+
+        Route::middleware('role:supervisor')->group(function () {
+            Route::post('/rooms', [RoomController::class, 'store'])->middleware('throttle:room-create');
+            Route::put('/rooms/{room}', [RoomController::class, 'update']);
+            Route::post('/rooms/{room}/archive', [RoomController::class, 'archive']);
+            Route::post('/rooms/{room}/unarchive', [RoomController::class, 'unarchive']);
+
+            Route::get('/rooms/{room}/approved-emails', [RoomApprovedEmailController::class, 'index']);
+            Route::post('/rooms/{room}/approved-emails', [RoomApprovedEmailController::class, 'store']);
+            Route::delete('/rooms/{room}/approved-emails/{approvedEmail}', [RoomApprovedEmailController::class, 'destroy']);
+
+            Route::delete('/rooms/{room}/members/{user}', [RoomMemberController::class, 'destroy']);
+        });
 
         Route::middleware('role:admin')->prefix('admin')->group(function () {
             Route::get('/verifications', [VerificationController::class, 'index']);
