@@ -48,5 +48,11 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('verification-email', fn (Request $r) => Limit::perMinute(3)->by($r->user()?->id ?: $r->ip()));
         RateLimiter::for('change-password', fn (Request $r) => Limit::perMinute(5)->by($r->user()?->id ?: $r->ip()));
         RateLimiter::for('document-upload', fn (Request $r) => Limit::perMinute(10)->by($r->user()?->id ?: $r->ip()));
+
+        RateLimiter::for('room-create', fn (Request $r) => Limit::perMinute(10)->by($r->user()?->id ?: $r->ip()));
+        RateLimiter::for('join-room', fn (Request $r) => [
+            Limit::perMinute(10)->by('min|'.($r->user()?->id ?: $r->ip())),
+            Limit::perHour(50)->by('hour|'.($r->user()?->id ?: $r->ip())),
+        ]);
     }
 }
