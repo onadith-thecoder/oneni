@@ -76,4 +76,24 @@ class PostPolicy
 
         return $this->isOwner($user, $post) ? Response::allow() : Response::deny();
     }
+
+        /** Comment or like: owner or member, and the room must be active. */
+    public function interact(User $user, Post $post): Response
+    {
+        if ($this->hidden($user, $post)) {
+            return Response::denyAsNotFound();
+        }
+
+        return $post->room->status === 'active' ? Response::allow() : Response::deny('This room is archived.');
+    }
+
+    /** Only the room's supervisor can rate. */
+    public function rate(User $user, Post $post): Response
+    {
+        if ($this->hidden($user, $post)) {
+            return Response::denyAsNotFound();
+        }
+
+        return $this->isOwner($user, $post) ? Response::allow() : Response::deny();
+    }
 }

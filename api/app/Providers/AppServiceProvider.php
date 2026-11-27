@@ -63,5 +63,12 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(2)->by('min|'.($r->user()?->id ?: $r->ip())),
             Limit::perHour(10)->by('hour|'.($r->user()?->id ?: $r->ip())),
         ]);
+
+        RateLimiter::for('comment-create', fn (Request $r) => [
+            Limit::perMinute(10)->by('min|'.($r->user()?->id ?: $r->ip())),
+            Limit::perHour(100)->by('hour|'.($r->user()?->id ?: $r->ip())),
+        ]);
+        
+        RateLimiter::for('like', fn (Request $r) => Limit::perMinute(30)->by($r->user()?->id ?: $r->ip()));
     }
 }

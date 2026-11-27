@@ -8,7 +8,7 @@ class Comment extends Model
 {
     public $timestamps = false;
 
-    protected $fillable = ['body', 'visibility'];
+    protected $fillable = ['body'];
 
     protected $casts = ['created_at' => 'datetime'];
 
@@ -31,4 +31,5 @@ class Comment extends Model
     {
         return $this->hasMany(Comment::class, 'parent_id');
     }
+    
 }

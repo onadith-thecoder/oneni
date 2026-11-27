@@ -14,6 +14,9 @@ use App\Http\Controllers\Api\PaperSubmissionController;
 use App\Http\Controllers\Api\PostController;
 use App\Http\Controllers\Api\PostFileController;
 use App\Http\Controllers\Api\PostVersionController;
+use App\Http\Controllers\Api\CommentController;
+use App\Http\Controllers\Api\LikeController;
+use App\Http\Controllers\Api\RatingController;
 
 Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok']));
 
@@ -93,6 +96,17 @@ Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok
 
             Route::delete('/rooms/{room}/members/{user}', [RoomMemberController::class, 'destroy']);
         });
+
+    // Feedback
+        Route::middleware('role:supervisor,student')->group(function () {
+            Route::get('/posts/{post}/comments', [CommentController::class, 'index']);
+            Route::post('/posts/{post}/comments', [CommentController::class, 'store'])->middleware('throttle:comment-create');
+            Route::delete('/comments/{comment}', [CommentController::class, 'destroy']);
+            Route::put('/posts/{post}/like', [LikeController::class, 'store'])->middleware('throttle:like');
+            Route::delete('/posts/{post}/like', [LikeController::class, 'destroy'])->middleware('throttle:like');
+        });
+
+        Route::put('/posts/{post}/rating', [RatingController::class, 'update'])->middleware('role:supervisor');
 
         Route::middleware('role:admin')->prefix('admin')->group(function () {
             Route::get('/verifications', [VerificationController::class, 'index']);
