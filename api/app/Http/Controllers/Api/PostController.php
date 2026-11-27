@@ -16,13 +16,13 @@ use Illuminate\Support\Facades\Gate;
 
 class PostController extends Controller
 {
-    private const WITH = ['author', 'room', 'currentVersion.images', 'pendingVersion.images'];
+    private const WITH = ['author', 'room', 'currentVersion.images', 'pendingVersion.images', 'rating'];
 
     public function index(Request $request, Room $room): AnonymousResourceCollection
     {
         Gate::authorize('view', $room);
 
-        $posts = Post::with(self::WITH)
+        $posts = Post::withFeedback($request->user()->id)->with(self::WITH)
             ->where('room_id', $room->id)
             ->where('status', 'active')
             ->latest('id')
@@ -31,11 +31,13 @@ class PostController extends Controller
         return PostViewResource::collection($posts);
     }
 
-    public function show(Post $post): JsonResponse
+    public function show(Request $request, Post $post): JsonResponse
     {
         Gate::authorize('view', $post);
 
-        return response()->json(['post' => new PostViewResource($post->load(self::WITH))]);
+        $post = Post::withFeedback($request->user()->id)->with(self::WITH)->findOrFail($post->id);
+
+        return response()->json(['post' => new PostViewResource($post)]);
     }
 
     public function store(PostVersionRequest $request, Room $room): JsonResponse
@@ -51,9 +53,10 @@ class PostController extends Controller
             $request->file('abstract'),
         );
 
-        $post = $version->post;
-        Audit::log('post.created', $request->user(), $post);
+        Audit::log('post.created', $request->user(), $version->post);
 
-        return response()->json(['post' => new PostViewResource($post->load(self::WITH))], 201);
+        $post = Post::withFeedback($request->user()->id)->with(self::WITH)->findOrFail($version->post_id);
+
+        return response()->json(['post' => new PostViewResource($post)], 201);
     }
 }

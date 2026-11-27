@@ -26,6 +26,15 @@ class PostViewResource extends JsonResource
                 $privileged && $this->pendingVersion,
                 fn () => new PostVersionResource($this->pendingVersion, true)
             ),
+            'likes_count' => (int) ($this->likes_count ?? 0),
+            'comments_count' => (int) ($this->comments_count ?? 0),
+            'liked_by_me' => (bool) ($this->liked_by_me ?? false),
+            // score and feedback are private to the author and the room's supervisor
+            'rating' => $this->when($privileged && $this->relationLoaded('rating'), fn () => $this->rating ? [
+                'score' => $this->rating->score,
+                'feedback' => $this->rating->feedback,
+                'rated_at' => $this->rating->updated_at,
+            ] : null),
             'created_at' => $this->created_at,
             'updated_at' => $this->updated_at,
         ];
