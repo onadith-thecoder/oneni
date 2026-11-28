@@ -53,13 +53,27 @@ class Post extends Model
         return $this->hasOne(Repost::class);
     }
 
-    /** Adds likes_count, comments_count and liked_by_me to a posts query. */
+    /** Room view: likes_count, comments_count (room comments), liked_by_me, is_reposted. */
     public function scopeWithFeedback($query, int $userId)
     {
         return $query
             ->withCount([
                 'likes',
                 'comments as comments_count' => fn ($q) => $q->where('visibility', 'room'),
+            ])
+            ->withExists([
+                'likes as liked_by_me' => fn ($q) => $q->where('user_id', $userId),
+                'repost as is_reposted',
+            ]);
+    }
+
+    /** Public dashboard view: likes_count, comments_count (public comments), liked_by_me. */
+    public function scopeWithPublicFeedback($query, int $userId)
+    {
+        return $query
+            ->withCount([
+                'likes',
+                'comments as comments_count' => fn ($q) => $q->where('visibility', 'public'),
             ])
             ->withExists(['likes as liked_by_me' => fn ($q) => $q->where('user_id', $userId)]);
     }

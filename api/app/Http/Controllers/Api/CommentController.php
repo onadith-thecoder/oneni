@@ -52,7 +52,7 @@ class CommentController extends Controller
     {
         $comment->loadMissing('post.room');
 
-        Gate::authorize('view', $comment->post);   // outsiders: 404
+        Gate::authorize($comment->visibility === 'public' ? 'viewPublic' : 'view', $comment->post); // outsiders: 404
         Gate::authorize('delete', $comment);       // not the author or the supervisor: 403
 
         Audit::log('comment.deleted', $request->user(), $comment, [

@@ -29,6 +29,8 @@ class PostViewResource extends JsonResource
             'likes_count' => (int) ($this->likes_count ?? 0),
             'comments_count' => (int) ($this->comments_count ?? 0),
             'liked_by_me' => (bool) ($this->liked_by_me ?? false),
+            'reposted' => (bool) ($this->is_reposted ?? false),
+            
             // score and feedback are private to the author and the room's supervisor
             'rating' => $this->when($privileged && $this->relationLoaded('rating'), fn () => $this->rating ? [
                 'score' => $this->rating->score,

@@ -619,6 +619,46 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "login as expert",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.environment.set(\"expert_token\", pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"email\": \"ruwan@oneni.test\", \"password\": \"AnUjI10122002DEMO\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": []
         }
       ],
       "auth": {
@@ -1400,6 +1440,233 @@
                 "posts",
                 "{{post_id}}",
                 "rating"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{sup_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public (expert)",
+      "item": [
+        {
+          "name": "Dashboard feed",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/public/posts",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "public",
+                "posts"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Like",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/public/posts/{{post_id}}/like",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "public",
+                "posts",
+                "{{post_id}}",
+                "like"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Public comment",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"body\":\"Interesting results, well presented.\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/public/posts/{{post_id}}/comments",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "public",
+                "posts",
+                "{{post_id}}",
+                "comments"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contact request",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"message\":\"We would like to discuss an internship related to your research.\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/public/posts/{{post_id}}/contact-requests",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "public",
+                "posts",
+                "{{post_id}}",
+                "contact-requests"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Expert enters a room",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/posts/{{post_id}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts",
+                "{{post_id}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Expert tries to repost",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/posts/{{post_id}}/repost",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts",
+                "{{post_id}}",
+                "repost"
+              ]
+            }
+          },
+          "response": []
+        }
+      ],
+      "auth": {
+        "type": "bearer",
+        "bearer": [
+          {
+            "key": "token",
+            "value": "{{expert_token}}",
+            "type": "string"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Public (supervisor)",
+      "item": [
+        {
+          "name": "Repost",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"note\":\"Excellent method and clear results\"}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/posts/{{post_id}}/repost",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "posts",
+                "{{post_id}}",
+                "repost"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Contact requests (Acc or Rej)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contact-requests",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contact-requests"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Accept Requests",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/contact-requests/{{contact_id}}/accept",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "contact-requests",
+                "{{contact_id}}",
+                "accept"
               ]
             }
           },

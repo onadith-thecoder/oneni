@@ -96,4 +96,22 @@ class PostPolicy
 
         return $this->isOwner($user, $post) ? Response::allow() : Response::deny();
     }
+
+        /** Reposted, active posts are visible to every approved user (the routes check the roles). */
+    public function viewPublic(User $user, Post $post): Response
+    {
+        return ($post->status === 'active' && $post->repost()->exists())
+            ? Response::allow()
+            : Response::denyAsNotFound();
+    }
+
+    /** Only the room's supervisor can repost or withdraw a repost. */
+    public function repost(User $user, Post $post): Response
+    {
+        if ($this->hidden($user, $post)) {
+            return Response::denyAsNotFound();
+        }
+
+        return $this->isOwner($user, $post) ? Response::allow() : Response::deny();
+    }
 }
