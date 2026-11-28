@@ -17,6 +17,10 @@ use App\Http\Controllers\Api\PostVersionController;
 use App\Http\Controllers\Api\CommentController;
 use App\Http\Controllers\Api\LikeController;
 use App\Http\Controllers\Api\RatingController;
+use App\Http\Controllers\Api\ContactRequestController;
+use App\Http\Controllers\Api\PublicInteractionController;
+use App\Http\Controllers\Api\PublicPostController;
+use App\Http\Controllers\Api\RepostController;
 
 Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok']));
 
@@ -101,12 +105,36 @@ Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok
         Route::middleware('role:supervisor,student')->group(function () {
             Route::get('/posts/{post}/comments', [CommentController::class, 'index']);
             Route::post('/posts/{post}/comments', [CommentController::class, 'store'])->middleware('throttle:comment-create');
-            Route::delete('/comments/{comment}', [CommentController::class, 'destroy']);
+            
             Route::put('/posts/{post}/like', [LikeController::class, 'store'])->middleware('throttle:like');
             Route::delete('/posts/{post}/like', [LikeController::class, 'destroy'])->middleware('throttle:like');
         });
 
         Route::put('/posts/{post}/rating', [RatingController::class, 'update'])->middleware('role:supervisor');
+
+                // Public dashboard, shared by students, supervisors and industry experts
+        Route::middleware('role:supervisor,student,industry_expert')->group(function () {
+            Route::get('/public/posts', [PublicPostController::class, 'index']);
+            Route::get('/public/posts/{post}', [PublicPostController::class, 'show']);
+            Route::get('/public/posts/{post}/comments', [PublicInteractionController::class, 'comments']);
+            Route::post('/public/posts/{post}/comments', [PublicInteractionController::class, 'comment'])->middleware('throttle:comment-create');
+            Route::put('/public/posts/{post}/like', [PublicInteractionController::class, 'like'])->middleware('throttle:like');
+            Route::delete('/public/posts/{post}/like', [PublicInteractionController::class, 'unlike'])->middleware('throttle:like');
+            Route::delete('/comments/{comment}', [CommentController::class, 'destroy']); // room and public comments
+        });
+
+        // Contact requests
+        Route::post('/public/posts/{post}/contact-requests', [ContactRequestController::class, 'store'])
+            ->middleware(['role:industry_expert', 'throttle:contact-request']);
+        Route::get('/contact-requests', [ContactRequestController::class, 'index'])->middleware('role:supervisor,industry_expert');
+
+        // Supervisor only
+        Route::middleware('role:supervisor')->group(function () {
+            Route::post('/posts/{post}/repost', [RepostController::class, 'store']);
+            Route::delete('/posts/{post}/repost', [RepostController::class, 'destroy']);
+            Route::post('/contact-requests/{contactRequest}/accept', [ContactRequestController::class, 'accept']);
+            Route::post('/contact-requests/{contactRequest}/decline', [ContactRequestController::class, 'decline']);
+        });
 
         Route::middleware('role:admin')->prefix('admin')->group(function () {
             Route::get('/verifications', [VerificationController::class, 'index']);

@@ -70,5 +70,10 @@ class AppServiceProvider extends ServiceProvider
         ]);
         
         RateLimiter::for('like', fn (Request $r) => Limit::perMinute(30)->by($r->user()?->id ?: $r->ip()));
+
+        RateLimiter::for('contact-request', fn (Request $r) => [
+            Limit::perHour(5)->by('hour|'.($r->user()?->id ?: $r->ip())),
+            Limit::perDay(15)->by('day|'.($r->user()?->id ?: $r->ip())),
+        ]);
     }
 }

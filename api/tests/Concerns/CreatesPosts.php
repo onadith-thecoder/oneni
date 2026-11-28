@@ -9,6 +9,7 @@ use App\Models\Room;
 use App\Models\User;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
+use App\Models\Repost;
 
 trait CreatesPosts
 {
@@ -48,5 +49,13 @@ trait CreatesPosts
         PostImage::forceCreate(['post_version_id' => $version->id, 'image_path' => $image, 'sort_order' => 1]);
 
         return $version;
+    }
+    
+        protected function makeRepost(Post $post, User $supervisor, ?string $note = null): Repost
+    {
+        return Repost::forceCreate([
+            'post_id' => $post->id, 'supervisor_id' => $supervisor->id,
+            'note' => $note, 'reposted_at' => now(),
+        ]);
     }
 }
