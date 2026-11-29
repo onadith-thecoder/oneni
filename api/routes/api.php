@@ -21,6 +21,7 @@ use App\Http\Controllers\Api\ContactRequestController;
 use App\Http\Controllers\Api\PublicInteractionController;
 use App\Http\Controllers\Api\PublicPostController;
 use App\Http\Controllers\Api\RepostController;
+use App\Http\Controllers\Api\BoardController;
 
 Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok']));
 
@@ -112,7 +113,7 @@ Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok
 
         Route::put('/posts/{post}/rating', [RatingController::class, 'update'])->middleware('role:supervisor');
 
-                // Public dashboard, shared by students, supervisors and industry experts
+        // Public dashboard, shared by students, supervisors and industry experts
         Route::middleware('role:supervisor,student,industry_expert')->group(function () {
             Route::get('/public/posts', [PublicPostController::class, 'index']);
             Route::get('/public/posts/{post}', [PublicPostController::class, 'show']);
@@ -134,6 +135,19 @@ Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok
             Route::delete('/posts/{post}/repost', [RepostController::class, 'destroy']);
             Route::post('/contact-requests/{contactRequest}/accept', [ContactRequestController::class, 'accept']);
             Route::post('/contact-requests/{contactRequest}/decline', [ContactRequestController::class, 'decline']);
+        });
+
+                // Monthly boards: members and supervisors read
+        Route::middleware('role:supervisor,student')->group(function () {
+            Route::get('/rooms/{room}/boards', [BoardController::class, 'index']);
+            Route::get('/boards/{board}', [BoardController::class, 'show']);
+        });
+
+        // Monthly boards: supervisor publishes
+        Route::middleware('role:supervisor')->group(function () {
+            Route::get('/rooms/{room}/board-candidates', [BoardController::class, 'candidates']);
+            Route::post('/rooms/{room}/boards', [BoardController::class, 'store'])->middleware('throttle:20,1');
+            Route::delete('/boards/{board}', [BoardController::class, 'destroy']);
         });
 
         Route::middleware('role:admin')->prefix('admin')->group(function () {
