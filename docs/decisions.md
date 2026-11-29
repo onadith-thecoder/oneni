@@ -10,3 +10,9 @@ Comments are one level deep, plain text only, and members only.
 Likes are one per person, with no self-likes.
 Ratings are 0 to 10, set by the room supervisor, private to the author and supervisor.
 Archived rooms are read-only for comments and likes.
+The public dashboard is visible to approved students, supervisors and experts only.
+Public view hides emails, ratings, room code, institute and batch.
+Public comments and likes are separate from room comments, and one like counter is shared.
+Contact requests: one per expert per repost, emails revealed only after acceptance, no message text in emails.
+Withdrawing a repost deletes its contact requests.
+The post's author is emailed when an expert requests contact and when the supervisor accepts. No addresses are shared with the student. The supervisor arranges introductions.

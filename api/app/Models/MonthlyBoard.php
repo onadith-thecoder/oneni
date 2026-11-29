@@ -24,4 +24,9 @@ class MonthlyBoard extends Model
     {
         return $this->hasMany(MonthlyBoardEntry::class, 'board_id')->orderBy('rank');
     }
+
+        public function publisher()
+    {
+        return $this->belongsTo(User::class, 'published_by');
+    }
 }
