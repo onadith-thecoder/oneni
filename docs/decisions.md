@@ -16,3 +16,10 @@ Public comments and likes are separate from room comments, and one like counter 
 Contact requests: one per expert per repost, emails revealed only after acceptance, no message text in emails.
 Withdrawing a repost deletes its contact requests.
 The post's author is emailed when an expert requests contact and when the supervisor accepts. No addresses are shared with the student. The supervisor arranges introductions.
+One board per room per month, published in one step. There are no drafts, and the front-end holds the draft.
+Entries store the score at publish time. Scores are visible to the supervisor only.
+Only active, rated posts from the same room can be ranked. Ranks are 1..n with no gaps, at most 10.
+A mistaken board can be deleted and republished, and the deletion is audited.
+Video verification is required before an admin can approve any pending user. Python (OpenCV) gives an advisory check only, and the admin decides.
+Random one-time 6-digit code, 15-minute expiry, explicit consent, private storage, signed 10-minute admin links, 30-day retention.
+The automatic check never blocks an upload (not_run is allowed).

@@ -75,5 +75,8 @@ class AppServiceProvider extends ServiceProvider
             Limit::perHour(5)->by('hour|'.($r->user()?->id ?: $r->ip())),
             Limit::perDay(15)->by('day|'.($r->user()?->id ?: $r->ip())),
         ]);
+
+        RateLimiter::for('video-challenge', fn (Request $r) => Limit::perHour(10)->by($r->user()?->id ?: $r->ip()));
+        RateLimiter::for('video-upload', fn (Request $r) => Limit::perHour(5)->by($r->user()?->id ?: $r->ip()));
     }
 }

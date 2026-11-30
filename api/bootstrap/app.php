@@ -22,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'role' => \App\Http\Middleware\EnsureRole::class,
             'approved' => \App\Http\Middleware\EnsureApproved::class,
             'not.suspended' => \App\Http\Middleware\EnsureNotSuspended::class,
+            'video.required' => \App\Http\Middleware\RequireVerificationVideo::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

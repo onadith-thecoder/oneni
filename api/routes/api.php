@@ -22,6 +22,8 @@ use App\Http\Controllers\Api\PublicInteractionController;
 use App\Http\Controllers\Api\PublicPostController;
 use App\Http\Controllers\Api\RepostController;
 use App\Http\Controllers\Api\BoardController;
+use App\Http\Controllers\Api\Admin\VideoController as AdminVideoController;
+use App\Http\Controllers\Api\VerificationVideoController;
 
 Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok']));
 
@@ -40,6 +42,10 @@ Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok
             Route::get('/files/post-versions/{version}/abstract', [PostFileController::class, 'abstract'])->name('post-files.abstract');
         });
 
+        Route::get('/admin/videos/{video}/file', [AdminVideoController::class, 'file'])
+            ->name('admin.video-file')
+            ->middleware('signed');
+
     // Logged in (pending, rejected and approved users; suspended users are blocked)
         Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
         Route::post('/logout', [AuthController::class, 'logout']);
@@ -51,6 +57,12 @@ Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok
         Route::get('/documents/requirements', [DocumentController::class, 'requirements']);
         Route::get('/documents', [DocumentController::class, 'index']);
         Route::post('/documents', [DocumentController::class, 'store'])->middleware('throttle:document-upload');
+
+        Route::middleware('role:student,supervisor,industry_expert')->group(function () {
+        Route::get('/verification-video', [VerificationVideoController::class, 'show']);
+        Route::post('/verification-video/challenge', [VerificationVideoController::class, 'challenge'])->middleware('throttle:video-challenge');
+        Route::post('/verification-video', [VerificationVideoController::class, 'store'])->middleware('throttle:video-upload');
+        });
 
     // Approved users only
         Route::middleware('approved')->group(function () {
@@ -154,7 +166,8 @@ Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok
             Route::get('/verifications', [VerificationController::class, 'index']);
             Route::get('/users/{user}', [VerificationController::class, 'show']);
             Route::get('/documents/{document}', [VerificationController::class, 'document']);
-            Route::post('/users/{user}/approve', [VerificationController::class, 'approve']);
+            Route::post('/users/{user}/approve', [VerificationController::class, 'approve'])->middleware('video.required');
+            Route::get('/users/{user}/video', [AdminVideoController::class, 'show']);
             Route::post('/users/{user}/reject', [VerificationController::class, 'reject']);
         });
     });
