@@ -27,3 +27,6 @@ Only approved accounts can be suspended, and unsuspending returns them to approv
 Posts are removed by status and can be restored. Comments are deleted with their replies.
 Users report posts and comments they can see, once each. Admins dismiss or resolve, optionally removing the content.
 Reports show display names only. All admin actions are audited.
+The landing page content comes from three public, rate-limited, read-only endpoints. The About, Vision and Mission, Privacy Policy, Developer and gallery sections are static front-end content.
+News reuses the Phase 1 news_updates table, extended with summary and timestamps. A draft is a row with no published_at. News is plain text and published by an admin.
+Reviews: one per approved user, always moderated, shown with a display name and role only. A suspended user's review is hidden.

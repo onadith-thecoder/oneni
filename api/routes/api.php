@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\MessageController as AdminMessageController;
 use App\Http\Controllers\Api\Admin\ModerationController as AdminModerationController;
 use App\Http\Controllers\Api\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Api\Admin\ReportController as AdminReportController;
@@ -15,6 +16,7 @@ use App\Http\Controllers\Api\DocumentController;
 use App\Http\Controllers\Api\EmailVerificationController;
 use App\Http\Controllers\Api\JoinRoomController;
 use App\Http\Controllers\Api\LikeController;
+use App\Http\Controllers\Api\MessageController;
 use App\Http\Controllers\Api\PaperSubmissionController;
 use App\Http\Controllers\Api\PasswordController;
 use App\Http\Controllers\Api\PostController;
@@ -26,6 +28,8 @@ use App\Http\Controllers\Api\PublicPostController;
 use App\Http\Controllers\Api\RatingController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\RepostController;
+use App\Http\Controllers\Api\ResourceController;
+use App\Http\Controllers\Api\ResourceFileController;
 use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\RoomApprovedEmailController;
 use App\Http\Controllers\Api\RoomController;
@@ -55,6 +59,7 @@ Route::middleware('throttle:public-content')->group(function () {
 Route::middleware(['signed', 'throttle:60,1'])->group(function () {
     Route::get('/files/post-images/{image}', [PostFileController::class, 'image'])->name('post-files.image');
     Route::get('/files/post-versions/{version}/abstract', [PostFileController::class, 'abstract'])->name('post-files.abstract');
+    Route::get('/files/room-resources/{resource}', [ResourceFileController::class, 'show'])->name('room-files.resource'); // NEW
 });
 
 Route::get('/admin/videos/{video}/file', [AdminVideoController::class, 'file'])
@@ -128,6 +133,21 @@ Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
             Route::delete('/rooms/{room}/approved-emails/{approvedEmail}', [RoomApprovedEmailController::class, 'destroy']);
 
             Route::delete('/rooms/{room}/members/{user}', [RoomMemberController::class, 'destroy']);
+        });
+
+        // NEW: room resources (members and supervisor read; the supervisor manages)
+        Route::get('/rooms/{room}/resources', [ResourceController::class, 'index'])
+            ->middleware('role:supervisor,student');
+        Route::middleware('role:supervisor')->group(function () {
+            Route::post('/rooms/{room}/resources', [ResourceController::class, 'store'])->middleware('throttle:resource-upload');
+            Route::delete('/rooms/{room}/resources/{resource}', [ResourceController::class, 'destroy']);
+        });
+
+        // NEW: room chat (polling)
+        Route::middleware('role:supervisor,student')->group(function () {
+            Route::get('/rooms/{room}/messages', [MessageController::class, 'index'])->middleware('throttle:chat-read');
+            Route::post('/rooms/{room}/messages', [MessageController::class, 'store'])->middleware('throttle:chat-send');
+            Route::delete('/rooms/{room}/messages/{message}', [MessageController::class, 'destroy']);
         });
 
         // Feedback
@@ -206,6 +226,7 @@ Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
             Route::delete('/posts/{post}', [AdminModerationController::class, 'removePost']);
             Route::post('/posts/{post}/restore', [AdminModerationController::class, 'restorePost']);
             Route::delete('/comments/{comment}', [AdminModerationController::class, 'removeComment']);
+            Route::delete('/messages/{message}', [AdminMessageController::class, 'destroy']); // NEW
 
             // reports
             Route::get('/reports', [AdminReportController::class, 'index']);
