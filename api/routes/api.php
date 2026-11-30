@@ -1,98 +1,103 @@
 <?php
 
+use App\Http\Controllers\Api\Admin\ModerationController as AdminModerationController;
+use App\Http\Controllers\Api\Admin\ReportController as AdminReportController;
+use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\Admin\VerificationController;
+use App\Http\Controllers\Api\Admin\VideoController as AdminVideoController;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\BoardController;
+use App\Http\Controllers\Api\CommentController;
+use App\Http\Controllers\Api\ContactRequestController;
 use App\Http\Controllers\Api\DocumentController;
 use App\Http\Controllers\Api\EmailVerificationController;
-use App\Http\Controllers\Api\PasswordController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\JoinRoomController;
-use App\Http\Controllers\Api\RoomApprovedEmailController;
-use App\Http\Controllers\Api\RoomController;
-use App\Http\Controllers\Api\RoomMemberController;
+use App\Http\Controllers\Api\LikeController;
 use App\Http\Controllers\Api\PaperSubmissionController;
+use App\Http\Controllers\Api\PasswordController;
 use App\Http\Controllers\Api\PostController;
 use App\Http\Controllers\Api\PostFileController;
 use App\Http\Controllers\Api\PostVersionController;
-use App\Http\Controllers\Api\CommentController;
-use App\Http\Controllers\Api\LikeController;
-use App\Http\Controllers\Api\RatingController;
-use App\Http\Controllers\Api\ContactRequestController;
 use App\Http\Controllers\Api\PublicInteractionController;
 use App\Http\Controllers\Api\PublicPostController;
+use App\Http\Controllers\Api\RatingController;
+use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\RepostController;
-use App\Http\Controllers\Api\BoardController;
-use App\Http\Controllers\Api\Admin\VideoController as AdminVideoController;
+use App\Http\Controllers\Api\RoomApprovedEmailController;
+use App\Http\Controllers\Api\RoomController;
+use App\Http\Controllers\Api\RoomMemberController;
 use App\Http\Controllers\Api\VerificationVideoController;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok']));
 
-    // Public
-        Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register');
-        Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
-        Route::post('/forgot-password', [PasswordController::class, 'forgot'])->middleware('throttle:password-reset');
-        Route::post('/reset-password', [PasswordController::class, 'reset'])->middleware('throttle:password-reset');
-        Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
-            ->middleware(['signed', 'throttle:6,1'])
-            ->name('verification.verify');
+// Public
+Route::post('/register', [AuthController::class, 'register'])->middleware('throttle:register');
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+Route::post('/forgot-password', [PasswordController::class, 'forgot'])->middleware('throttle:password-reset');
+Route::post('/reset-password', [PasswordController::class, 'reset'])->middleware('throttle:password-reset');
+Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
+    ->middleware(['signed', 'throttle:6,1'])
+    ->name('verification.verify');
 
-    // Files: only reachable through short-lived signed links that the API hands to authorised viewers
-        Route::middleware(['signed', 'throttle:60,1'])->group(function () {
-            Route::get('/files/post-images/{image}', [PostFileController::class, 'image'])->name('post-files.image');
-            Route::get('/files/post-versions/{version}/abstract', [PostFileController::class, 'abstract'])->name('post-files.abstract');
-        });
+// Files: only reachable through short-lived signed links that the API hands to authorised viewers
+Route::middleware(['signed', 'throttle:60,1'])->group(function () {
+    Route::get('/files/post-images/{image}', [PostFileController::class, 'image'])->name('post-files.image');
+    Route::get('/files/post-versions/{version}/abstract', [PostFileController::class, 'abstract'])->name('post-files.abstract');
+});
 
-        Route::get('/admin/videos/{video}/file', [AdminVideoController::class, 'file'])
-            ->name('admin.video-file')
-            ->middleware('signed');
+Route::get('/admin/videos/{video}/file', [AdminVideoController::class, 'file'])
+    ->name('admin.video-file')
+    ->middleware('signed');
 
-    // Logged in (pending, rejected and approved users; suspended users are blocked)
-        Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
-        Route::post('/logout', [AuthController::class, 'logout']);
-        Route::get('/me', [AuthController::class, 'me']);
-        Route::post('/change-password', [PasswordController::class, 'change'])->middleware('throttle:change-password');
-        Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
-            ->middleware('throttle:verification-email');
+// Logged in (pending, rejected and approved users; suspended users are blocked)
+Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/me', [AuthController::class, 'me']);
+    Route::post('/change-password', [PasswordController::class, 'change'])->middleware('throttle:change-password');
+    Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
+        ->middleware('throttle:verification-email');
 
-        Route::get('/documents/requirements', [DocumentController::class, 'requirements']);
-        Route::get('/documents', [DocumentController::class, 'index']);
-        Route::post('/documents', [DocumentController::class, 'store'])->middleware('throttle:document-upload');
+    Route::get('/documents/requirements', [DocumentController::class, 'requirements']);
+    Route::get('/documents', [DocumentController::class, 'index']);
+    Route::post('/documents', [DocumentController::class, 'store'])->middleware('throttle:document-upload');
 
-        Route::middleware('role:student,supervisor,industry_expert')->group(function () {
+    // Verification video (pending users must reach these, so they are outside the approved group)
+    Route::middleware('role:student,supervisor,industry_expert')->group(function () {
         Route::get('/verification-video', [VerificationVideoController::class, 'show']);
         Route::post('/verification-video/challenge', [VerificationVideoController::class, 'challenge'])->middleware('throttle:video-challenge');
         Route::post('/verification-video', [VerificationVideoController::class, 'store'])->middleware('throttle:video-upload');
-        });
+    });
 
     // Approved users only
-        Route::middleware('approved')->group(function () {
-            // TEMPORARY role probes. Removed in Phase 9.
-            Route::get('/probe/admin', fn () => ['ok' => true])->middleware('role:admin');
-            Route::get('/probe/supervisor', fn () => ['ok' => true])->middleware('role:supervisor');
-            Route::get('/probe/student', fn () => ['ok' => true])->middleware('role:student');
-            Route::get('/probe/industry-expert', fn () => ['ok' => true])->middleware('role:industry_expert');
+    Route::middleware('approved')->group(function () {
+        // TEMPORARY role probes. Removed in Phase 9.
+        Route::get('/probe/admin', fn () => ['ok' => true])->middleware('role:admin');
+        Route::get('/probe/supervisor', fn () => ['ok' => true])->middleware('role:supervisor');
+        Route::get('/probe/student', fn () => ['ok' => true])->middleware('role:student');
+        Route::get('/probe/industry-expert', fn () => ['ok' => true])->middleware('role:industry_expert');
 
-            // Posts, versions and paper log
-            Route::middleware('role:supervisor,student')->group(function () {
-                Route::get('/rooms/{room}/posts', [PostController::class, 'index']);
-                Route::get('/posts/{post}', [PostController::class, 'show']);
-                Route::get('/posts/{post}/versions', [PostVersionController::class, 'index']);
-                Route::get('/posts/{post}/paper-submissions', [PaperSubmissionController::class, 'index']);
-            });
+        // Posts, versions and paper log
+        Route::middleware('role:supervisor,student')->group(function () {
+            Route::get('/rooms/{room}/posts', [PostController::class, 'index']);
+            Route::get('/posts/{post}', [PostController::class, 'show']);
+            Route::get('/posts/{post}/versions', [PostVersionController::class, 'index']);
+            Route::get('/posts/{post}/paper-submissions', [PaperSubmissionController::class, 'index']);
+        });
 
-            Route::middleware('role:student')->group(function () {
-                Route::post('/rooms/{room}/posts', [PostController::class, 'store'])->middleware('throttle:post-create');
-                Route::post('/posts/{post}/versions', [PostVersionController::class, 'store'])->middleware('throttle:post-create');
-                Route::post('/posts/{post}/paper', [PaperSubmissionController::class, 'store'])->middleware('throttle:paper-email');
-            });
+        Route::middleware('role:student')->group(function () {
+            Route::post('/rooms/{room}/posts', [PostController::class, 'store'])->middleware('throttle:post-create');
+            Route::post('/posts/{post}/versions', [PostVersionController::class, 'store'])->middleware('throttle:post-create');
+            Route::post('/posts/{post}/paper', [PaperSubmissionController::class, 'store'])->middleware('throttle:paper-email');
+        });
 
-            Route::middleware('role:supervisor')->group(function () {
-                Route::get('/rooms/{room}/pending-versions', [PostVersionController::class, 'pending']);
-                Route::post('/posts/{post}/versions/{version}/approve', [PostVersionController::class, 'approve']);
-                Route::post('/posts/{post}/versions/{version}/reject', [PostVersionController::class, 'reject']);
-            });
+        Route::middleware('role:supervisor')->group(function () {
+            Route::get('/rooms/{room}/pending-versions', [PostVersionController::class, 'pending']);
+            Route::post('/posts/{post}/versions/{version}/approve', [PostVersionController::class, 'approve']);
+            Route::post('/posts/{post}/versions/{version}/reject', [PostVersionController::class, 'reject']);
+        });
 
-    // Rooms
+        // Rooms
         Route::post('/rooms/join', JoinRoomController::class)->middleware(['role:student', 'throttle:join-room']);
 
         Route::middleware('role:supervisor,student')->group(function () {
@@ -114,11 +119,11 @@ Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok
             Route::delete('/rooms/{room}/members/{user}', [RoomMemberController::class, 'destroy']);
         });
 
-    // Feedback
+        // Feedback
         Route::middleware('role:supervisor,student')->group(function () {
             Route::get('/posts/{post}/comments', [CommentController::class, 'index']);
             Route::post('/posts/{post}/comments', [CommentController::class, 'store'])->middleware('throttle:comment-create');
-            
+
             Route::put('/posts/{post}/like', [LikeController::class, 'store'])->middleware('throttle:like');
             Route::delete('/posts/{post}/like', [LikeController::class, 'destroy'])->middleware('throttle:like');
         });
@@ -141,7 +146,7 @@ Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok
             ->middleware(['role:industry_expert', 'throttle:contact-request']);
         Route::get('/contact-requests', [ContactRequestController::class, 'index'])->middleware('role:supervisor,industry_expert');
 
-        // Supervisor only
+        // Supervisor only: reposts and contact requests
         Route::middleware('role:supervisor')->group(function () {
             Route::post('/posts/{post}/repost', [RepostController::class, 'store']);
             Route::delete('/posts/{post}/repost', [RepostController::class, 'destroy']);
@@ -149,7 +154,7 @@ Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok
             Route::post('/contact-requests/{contactRequest}/decline', [ContactRequestController::class, 'decline']);
         });
 
-                // Monthly boards: members and supervisors read
+        // Monthly boards: members and supervisors read
         Route::middleware('role:supervisor,student')->group(function () {
             Route::get('/rooms/{room}/boards', [BoardController::class, 'index']);
             Route::get('/boards/{board}', [BoardController::class, 'show']);
@@ -162,13 +167,34 @@ Route::get('/ping', fn () => response()->json(['app' => 'ONENI', 'status' => 'ok
             Route::delete('/boards/{board}', [BoardController::class, 'destroy']);
         });
 
+        // Users report posts and comments they can see
+        Route::post('/reports', [ReportController::class, 'store'])
+            ->middleware(['role:supervisor,student,industry_expert', 'throttle:report']);
+
+        // Admin (the group adds the /admin prefix)
         Route::middleware('role:admin')->prefix('admin')->group(function () {
+            // verification
             Route::get('/verifications', [VerificationController::class, 'index']);
             Route::get('/users/{user}', [VerificationController::class, 'show']);
             Route::get('/documents/{document}', [VerificationController::class, 'document']);
             Route::post('/users/{user}/approve', [VerificationController::class, 'approve'])->middleware('video.required');
-            Route::get('/users/{user}/video', [AdminVideoController::class, 'show']);
             Route::post('/users/{user}/reject', [VerificationController::class, 'reject']);
+            Route::get('/users/{user}/video', [AdminVideoController::class, 'show']);
+
+            // user management
+            Route::get('/users', [AdminUserController::class, 'index']);
+            Route::post('/users/{user}/suspend', [AdminUserController::class, 'suspend']);
+            Route::post('/users/{user}/unsuspend', [AdminUserController::class, 'unsuspend']);
+
+            // moderation
+            Route::delete('/posts/{post}', [AdminModerationController::class, 'removePost']);
+            Route::post('/posts/{post}/restore', [AdminModerationController::class, 'restorePost']);
+            Route::delete('/comments/{comment}', [AdminModerationController::class, 'removeComment']);
+
+            // reports
+            Route::get('/reports', [AdminReportController::class, 'index']);
+            Route::post('/reports/{report}/dismiss', [AdminReportController::class, 'dismiss']);
+            Route::post('/reports/{report}/resolve', [AdminReportController::class, 'resolve']);
         });
     });
 });
