@@ -1,7 +1,9 @@
 <?php
 
 use App\Http\Controllers\Api\Admin\ModerationController as AdminModerationController;
+use App\Http\Controllers\Api\Admin\NewsController as AdminNewsController;
 use App\Http\Controllers\Api\Admin\ReportController as AdminReportController;
+use App\Http\Controllers\Api\Admin\ReviewController as AdminReviewController;
 use App\Http\Controllers\Api\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Api\Admin\VerificationController;
 use App\Http\Controllers\Api\Admin\VideoController as AdminVideoController;
@@ -18,11 +20,13 @@ use App\Http\Controllers\Api\PasswordController;
 use App\Http\Controllers\Api\PostController;
 use App\Http\Controllers\Api\PostFileController;
 use App\Http\Controllers\Api\PostVersionController;
+use App\Http\Controllers\Api\PublicContentController;
 use App\Http\Controllers\Api\PublicInteractionController;
 use App\Http\Controllers\Api\PublicPostController;
 use App\Http\Controllers\Api\RatingController;
 use App\Http\Controllers\Api\ReportController;
 use App\Http\Controllers\Api\RepostController;
+use App\Http\Controllers\Api\ReviewController;
 use App\Http\Controllers\Api\RoomApprovedEmailController;
 use App\Http\Controllers\Api\RoomController;
 use App\Http\Controllers\Api\RoomMemberController;
@@ -39,6 +43,13 @@ Route::post('/reset-password', [PasswordController::class, 'reset'])->middleware
 Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 'verify'])
     ->middleware(['signed', 'throttle:6,1'])
     ->name('verification.verify');
+
+// Public content for the landing page (no login at all, read-only, rate limited per IP)
+Route::middleware('throttle:public-content')->group(function () {
+    Route::get('/public/landing', [PublicContentController::class, 'landing']);
+    Route::get('/public/news', [PublicContentController::class, 'news']);
+    Route::get('/public/news/{newsItem}', [PublicContentController::class, 'newsShow']);
+});
 
 // Files: only reachable through short-lived signed links that the API hands to authorised viewers
 Route::middleware(['signed', 'throttle:60,1'])->group(function () {
@@ -139,6 +150,11 @@ Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
             Route::put('/public/posts/{post}/like', [PublicInteractionController::class, 'like'])->middleware('throttle:like');
             Route::delete('/public/posts/{post}/like', [PublicInteractionController::class, 'unlike'])->middleware('throttle:like');
             Route::delete('/comments/{comment}', [CommentController::class, 'destroy']); // room and public comments
+
+            // My review of the platform
+            Route::get('/my-review', [ReviewController::class, 'show']);
+            Route::put('/my-review', [ReviewController::class, 'upsert'])->middleware('throttle:review');
+            Route::delete('/my-review', [ReviewController::class, 'destroy']);
         });
 
         // Contact requests
@@ -195,6 +211,19 @@ Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
             Route::get('/reports', [AdminReportController::class, 'index']);
             Route::post('/reports/{report}/dismiss', [AdminReportController::class, 'dismiss']);
             Route::post('/reports/{report}/resolve', [AdminReportController::class, 'resolve']);
+
+            // news
+            Route::get('/news', [AdminNewsController::class, 'index']);
+            Route::post('/news', [AdminNewsController::class, 'store']);
+            Route::put('/news/{newsItem}', [AdminNewsController::class, 'update']);
+            Route::delete('/news/{newsItem}', [AdminNewsController::class, 'destroy']);
+            Route::post('/news/{newsItem}/publish', [AdminNewsController::class, 'publish']);
+            Route::post('/news/{newsItem}/unpublish', [AdminNewsController::class, 'unpublish']);
+
+            // review moderation
+            Route::get('/reviews', [AdminReviewController::class, 'index']);
+            Route::post('/reviews/{review}/approve', [AdminReviewController::class, 'approve']);
+            Route::post('/reviews/{review}/reject', [AdminReviewController::class, 'reject']);
         });
     });
 });

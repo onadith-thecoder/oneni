@@ -6,14 +6,11 @@ use Illuminate\Database\Eloquent\Model;
 
 class NewsUpdate extends Model
 {
-    public $timestamps = false;
+    protected $table = 'news_updates';
 
-    protected $fillable = ['title', 'body'];
+    protected $fillable = []; // every field is set by the server
 
-    protected $casts = ['published_at' => 'datetime'];
-
-    public function admin()
-    {
-        return $this->belongsTo(User::class, 'admin_id');
-    }
+    protected $casts = [
+        'published_at' => 'datetime',
+    ];
 }

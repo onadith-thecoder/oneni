@@ -80,6 +80,9 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('video-upload', fn (Request $r) => Limit::perHour(5)->by($r->user()?->id ?: $r->ip()));
 
         RateLimiter::for('report', fn (Request $r) => Limit::perHour(10)->by($r->user()?->id ?: $r->ip()));
+
+        RateLimiter::for('public-content', fn (Request $r) => Limit::perMinute(60)->by($r->ip()));
+        RateLimiter::for('review', fn (Request $r) => Limit::perHour(5)->by($r->user()?->id ?: $r->ip()));
         
     }
 }
