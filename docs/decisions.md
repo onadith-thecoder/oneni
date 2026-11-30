@@ -23,3 +23,7 @@ A mistaken board can be deleted and republished, and the deletion is audited.
 Video verification is required before an admin can approve any pending user. Python (OpenCV) gives an advisory check only, and the admin decides.
 Random one-time 6-digit code, 15-minute expiry, explicit consent, private storage, signed 10-minute admin links, 30-day retention.
 The automatic check never blocks an upload (not_run is allowed).
+Only approved accounts can be suspended, and unsuspending returns them to approved. Pending and rejected users are never "suspended".
+Posts are removed by status and can be restored. Comments are deleted with their replies.
+Users report posts and comments they can see, once each. Admins dismiss or resolve, optionally removing the content.
+Reports show display names only. All admin actions are audited.
