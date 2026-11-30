@@ -83,6 +83,10 @@ class AppServiceProvider extends ServiceProvider
 
         RateLimiter::for('public-content', fn (Request $r) => Limit::perMinute(60)->by($r->ip()));
         RateLimiter::for('review', fn (Request $r) => Limit::perHour(5)->by($r->user()?->id ?: $r->ip()));
+
+        RateLimiter::for('chat-send', fn (Request $r) => Limit::perMinute(30)->by($r->user()?->id ?: $r->ip()));
+        RateLimiter::for('chat-read', fn (Request $r) => Limit::perMinute(60)->by($r->user()?->id ?: $r->ip()));
+        RateLimiter::for('resource-upload', fn (Request $r) => Limit::perHour(20)->by($r->user()?->id ?: $r->ip()));
         
     }
 }
