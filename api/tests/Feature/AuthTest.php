@@ -8,6 +8,7 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Sanctum\PersonalAccessToken;
 use Tests\TestCase;
+use Illuminate\Support\Facades\Route;
 
 class AuthTest extends TestCase
 {
@@ -17,6 +18,16 @@ class AuthTest extends TestCase
     {
         parent::setUp();
         $this->seed(RoleSeeder::class);
+        $this->defineTestRoutes();    
+    }
+
+    private function defineTestRoutes(): void
+    {
+        Route::prefix('api')->middleware(['api', 'auth:sanctum', 'not.suspended', 'approved'])->group(function () {
+            foreach (['admin' => 'admin', 'supervisor' => 'supervisor', 'student' => 'student', 'industry-expert' => 'industry_expert'] as $path => $role) {
+                Route::middleware('role:'.$role)->get("/probe/{$path}", fn () => response()->json(['ok' => true]));
+            }
+        });
     }
 
     private function payload(array $override = []): array

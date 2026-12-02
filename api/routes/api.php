@@ -100,11 +100,6 @@ Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
 
     // Approved users only
     Route::middleware('approved')->group(function () {
-        // TEMPORARY role probes. Removed in Phase 9.
-        Route::get('/probe/admin', fn () => ['ok' => true])->middleware('role:admin');
-        Route::get('/probe/supervisor', fn () => ['ok' => true])->middleware('role:supervisor');
-        Route::get('/probe/student', fn () => ['ok' => true])->middleware('role:student');
-        Route::get('/probe/industry-expert', fn () => ['ok' => true])->middleware('role:industry_expert');
 
         // Posts, versions and paper log
         Route::middleware('role:supervisor,student')->group(function () {

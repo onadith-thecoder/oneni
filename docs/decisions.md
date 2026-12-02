@@ -33,3 +33,6 @@ Reviews: one per approved user, always moderated, shown with a display name and 
 Resources reuse the Phase 1 resources table. Only the room's supervisor adds or removes them. Files are private with signed 10-minute download links. Links must be https.
 Chat reuses the Phase 1 room_messages table, with polling instead of WebSockets (simpler and safer for this project). Archived rooms are read-only. Messages show name and role only.
 Message removal: the sender, the room's supervisor or an admin, with moderation removals audited.
+Consent is stored per purpose and policy version (consent_records), plus guardian consent for under-16 users (PDPA s.56) with hashed single-use links valid 7 days.
+Deleting an account anonymises the row and erases personal files; withdrawing consent uses the same route; consent proof is kept; supervisors must archive active rooms first.
+Audit logs are kept 12 months, then purged by audit:purge.
