@@ -30,3 +30,6 @@ Reports show display names only. All admin actions are audited.
 The landing page content comes from three public, rate-limited, read-only endpoints. The About, Vision and Mission, Privacy Policy, Developer and gallery sections are static front-end content.
 News reuses the Phase 1 news_updates table, extended with summary and timestamps. A draft is a row with no published_at. News is plain text and published by an admin.
 Reviews: one per approved user, always moderated, shown with a display name and role only. A suspended user's review is hidden.
+Resources reuse the Phase 1 resources table. Only the room's supervisor adds or removes them. Files are private with signed 10-minute download links. Links must be https.
+Chat reuses the Phase 1 room_messages table, with polling instead of WebSockets (simpler and safer for this project). Archived rooms are read-only. Messages show name and role only.
+Message removal: the sender, the room's supervisor or an admin, with moderation removals audited.
