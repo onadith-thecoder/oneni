@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 Schedule::command('documents:purge')->daily();
 Schedule::command('videos:purge')->daily();
+Schedule::command('audit:purge')->daily();

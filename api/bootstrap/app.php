@@ -23,6 +23,7 @@ return Application::configure(basePath: dirname(__DIR__))
             'approved' => \App\Http\Middleware\EnsureApproved::class,
             'not.suspended' => \App\Http\Middleware\EnsureNotSuspended::class,
             'video.required' => \App\Http\Middleware\RequireVerificationVideo::class,
+            'guardian.required' => \App\Http\Middleware\RequireGuardianConsent::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions) {

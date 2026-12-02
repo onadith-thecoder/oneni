@@ -6,13 +6,18 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
 use App\Http\Resources\UserResource;
+use App\Mail\GuardianConsentMail;
+use App\Models\GuardianConsent;
 use App\Models\Role;
 use App\Models\User;
 use App\Support\Audit;
+use App\Support\Consent;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 
 class AuthController extends Controller
@@ -20,22 +25,57 @@ class AuthController extends Controller
     public function register(RegisterRequest $request): JsonResponse
     {
         $data = $request->validated();
+        $guardianToken = null;
 
-        // Only the safe fields are mass-assigned; role, status and consent are set by the server.
-        $user = new User(Arr::only($data, [
-            'first_name', 'last_name', 'email', 'password', 'institution_name', 'institution_type',
-        ]));
-        $user->role_id = Role::where('name', $data['role'])->value('id');
-        $user->account_status = 'pending';
-        $user->consent_accepted_at = now();
-        $user->save();
+        $user = DB::transaction(function () use ($data, &$guardianToken) {
+            // Only the safe fields are mass-assigned; role, status, age and consent are set by the server.
+            $user = new User(Arr::only($data, [
+                'first_name', 'last_name', 'email', 'password', 'institution_name', 'institution_type',
+            ]));
+            $user->role_id = Role::where('name', $data['role'])->value('id');
+            $user->account_status = 'pending';
+            $user->age_declaration = $data['age_declaration'];
+            $user->consent_accepted_at = now();
+            $user->save();
+
+            Consent::record($user, Consent::PRIVACY);
+            Consent::record($user, Consent::FILES);
+
+            if ($user->isMinor()) {
+                $guardianToken = Str::random(48);
+                GuardianConsent::forceCreate([
+                    'user_id' => $user->id,
+                    'guardian_name' => $data['guardian_name'],
+                    'guardian_email' => $data['guardian_email'],
+                    'token_hash' => hash('sha256', $guardianToken),
+                    'expires_at' => now()->addDays(config('privacy.guardian_link_days')),
+                ]);
+            }
+
+            return $user;
+        });
 
         Audit::log('user.registered', $user, $user);
-        try {
-                $user->sendEmailVerificationNotification();
+
+        if ($guardianToken) {
+            Audit::log('guardian.requested', $user, $user);
+            try {
+                Mail::to($data['guardian_email'])->send(new GuardianConsentMail(
+                    $data['guardian_name'],
+                    $user->first_name,
+                    config('privacy.guardian_page_url').'?token='.$guardianToken,
+                    (int) config('privacy.guardian_link_days'),
+                ));
             } catch (\Throwable $e) {
-                report($e); // registration still succeeds; the user can request a new link
+                report($e); // registration still succeeds; sending can be repeated later
             }
+        }
+
+        try {
+            $user->sendEmailVerificationNotification();
+        } catch (\Throwable $e) {
+            report($e); // registration still succeeds; the user can request a new link
+        }
 
         return $this->tokenResponse($user, 201);
     }

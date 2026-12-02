@@ -14,6 +14,9 @@ use App\Http\Controllers\Api\CommentController;
 use App\Http\Controllers\Api\ContactRequestController;
 use App\Http\Controllers\Api\DocumentController;
 use App\Http\Controllers\Api\EmailVerificationController;
+use App\Http\Controllers\Api\GuardianConsentController;
+use App\Http\Controllers\Api\PrivacyPolicyController;
+use App\Http\Controllers\Api\PrivacyRightsController;
 use App\Http\Controllers\Api\JoinRoomController;
 use App\Http\Controllers\Api\LikeController;
 use App\Http\Controllers\Api\MessageController;
@@ -48,6 +51,12 @@ Route::get('/email/verify/{id}/{hash}', [EmailVerificationController::class, 've
     ->middleware(['signed', 'throttle:6,1'])
     ->name('verification.verify');
 
+
+// Privacy policy text and guardian consent (public, rate limited)
+Route::get('/privacy-policy', [PrivacyPolicyController::class, 'show'])->middleware('throttle:public-content');
+Route::get('/guardian-consent/{token}', [GuardianConsentController::class, 'show'])->middleware('throttle:10,1');
+Route::post('/guardian-consent/{token}', [GuardianConsentController::class, 'store'])->middleware('throttle:10,1');
+
 // Public content for the landing page (no login at all, read-only, rate limited per IP)
 Route::middleware('throttle:public-content')->group(function () {
     Route::get('/public/landing', [PublicContentController::class, 'landing']);
@@ -70,6 +79,10 @@ Route::get('/admin/videos/{video}/file', [AdminVideoController::class, 'file'])
 Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
+    
+    // My data: access (export) and erasure / withdrawal of consent
+    Route::get('/me/data-export', [PrivacyRightsController::class, 'export'])->middleware('throttle:3,60');
+    Route::delete('/me', [PrivacyRightsController::class, 'destroy'])->middleware('throttle:3,60');
     Route::post('/change-password', [PasswordController::class, 'change'])->middleware('throttle:change-password');
     Route::post('/email/verification-notification', [EmailVerificationController::class, 'resend'])
         ->middleware('throttle:verification-email');
@@ -213,7 +226,7 @@ Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
             Route::get('/verifications', [VerificationController::class, 'index']);
             Route::get('/users/{user}', [VerificationController::class, 'show']);
             Route::get('/documents/{document}', [VerificationController::class, 'document']);
-            Route::post('/users/{user}/approve', [VerificationController::class, 'approve'])->middleware('video.required');
+                        Route::post('/users/{user}/approve', [VerificationController::class, 'approve'])->middleware(['guardian.required', 'video.required']);
             Route::post('/users/{user}/reject', [VerificationController::class, 'reject']);
             Route::get('/users/{user}/video', [AdminVideoController::class, 'show']);
 

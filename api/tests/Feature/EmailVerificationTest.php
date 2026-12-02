@@ -38,6 +38,7 @@ class EmailVerificationTest extends TestCase
             'email' => 'nimal.verify@example.com',
             'password' => 'StrongPass123', 'password_confirmation' => 'StrongPass123',
             'institution_name' => 'Demo University', 'institution_type' => 'university', 'consent' => true,
+            'consent_files' => true, 'policy_version' => '1.0', 'age_declaration' => '16_or_over',
         ])->assertCreated()->assertJsonPath('user.email_verified', false);
 
         Notification::assertSentTo(User::first(), VerifyEmail::class);

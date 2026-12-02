@@ -688,6 +688,23 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "New Request",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/privacy-policy",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "privacy-policy"
+              ]
+            }
+          },
+          "response": []
         }
       ],
       "auth": {
@@ -2257,6 +2274,248 @@
           }
         ]
       }
+    },
+    {
+      "name": "phase 8E",
+      "item": [
+        {
+          "name": "adult student registers",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"role\": \"student\",\r\n  \"first_name\": \"Kasun\",\r\n  \"last_name\": \"Perera\",\r\n  \"email\": \"kasun.adult1@example.com\",\r\n  \"password\": \"StrongPass#2026x\",\r\n  \"password_confirmation\": \"StrongPass#2026x\",\r\n  \"institution_name\": \"Saegis Campus\",\r\n  \"institution_type\": \"university\",\r\n  \"consent\": true,\r\n  \"consent_files\": true,\r\n  \"policy_version\": \"1.0\",\r\n  \"age_declaration\": \"16_or_over\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "old policy version",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"role\": \"student\",\r\n  \"first_name\": \"Kasun\",\r\n  \"last_name\": \"Perera\",\r\n  \"email\": \"kasun.oldpolicy@example.com\",\r\n  \"password\": \"StrongPass#2026x\",\r\n  \"password_confirmation\": \"StrongPass#2026x\",\r\n  \"institution_name\": \"Saegis Campus\",\r\n  \"institution_type\": \"university\",\r\n  \"consent\": true,\r\n  \"consent_files\": true,\r\n  \"policy_version\": \"0.9\",\r\n  \"age_declaration\": \"16_or_over\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "files consent missing",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"role\": \"student\",\r\n  \"first_name\": \"Kasun\",\r\n  \"last_name\": \"Perera\",\r\n  \"email\": \"kasun.nofiles@example.com\",\r\n  \"password\": \"StrongPass#2026x\",\r\n  \"password_confirmation\": \"StrongPass#2026x\",\r\n  \"institution_name\": \"Saegis Campus\",\r\n  \"institution_type\": \"university\",\r\n  \"consent\": true,\r\n  \"consent_files\": false,\r\n  \"policy_version\": \"1.0\",\r\n  \"age_declaration\": \"16_or_over\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "under 16 without guardian details",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"role\": \"student\",\r\n  \"first_name\": \"nimal\",\r\n  \"last_name\": \"Perera\",\r\n  \"email\": \"nimal.minor1@example.com\",\r\n  \"password\": \"StrongPass#2026x\",\r\n  \"password_confirmation\": \"StrongPass#2026x\",\r\n  \"institution_name\": \"Saegis Campus\",\r\n  \"institution_type\": \"university\",\r\n  \"consent\": true,\r\n  \"consent_files\": true,\r\n  \"policy_version\": \"1.0\",\r\n  \"age_declaration\": \"under_16\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "supervisor claims under 16",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"role\": \"supervisor\",\r\n  \"first_name\": \"Sunil\",\r\n  \"last_name\": \"Silva\",\r\n  \"email\": \"sunil.minor@example.com\",\r\n  \"password\": \"StrongPass#2026x\",\r\n  \"password_confirmation\": \"StrongPass#2026x\",\r\n  \"institution_name\": \"Saegis Campus\",\r\n  \"institution_type\": \"university\",\r\n  \"consent\": true,\r\n  \"consent_files\": true,\r\n  \"policy_version\": \"1.0\",\r\n  \"age_declaration\": \"under_16\",\r\n  \"guardian_name\": \"Mr Silva\",\r\n  \"guardian_email\": \"guardian.silva@example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "valid under-16 student",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n  \"role\": \"student\",\r\n  \"first_name\": \"Nimal\",\r\n  \"last_name\": \"Fernando\",\r\n  \"email\": \"nimal.minor2@example.com\",\r\n  \"password\": \"StrongPass#2026x\",\r\n  \"password_confirmation\": \"StrongPass#2026x\",\r\n  \"institution_name\": \"Royal College\",\r\n  \"institution_type\": \"school\",\r\n  \"consent\": true,\r\n  \"consent_files\": true,\r\n  \"policy_version\": \"1.0\",\r\n  \"age_declaration\": \"under_16\",\r\n  \"guardian_name\": \"Mrs Fernando\",\r\n  \"guardian_email\": \"guardian.fernando@example.com\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/register",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "register"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "guardian page data",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"status\": \"waiting\", \"child_first_name\": \"Nimal\", \"policy_version\": \"1.0\", \"expires_at\": \"...\" }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/guardian-consent/{{guardian_token}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "guardian-consent",
+                "{{guardian_token}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "guardian gives consent",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"accept\": true }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/guardian-consent/{{guardian_token}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "guardian-consent",
+                "{{guardian_token}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "wrong token - guardian",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{ \"accept\": true }",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{base_url}}/guardian-consent/{{guardian_token}}",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "guardian-consent",
+                "{{guardian_token}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
     }
   ],
   "auth": {

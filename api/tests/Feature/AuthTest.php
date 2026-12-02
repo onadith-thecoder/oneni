@@ -31,6 +31,9 @@ class AuthTest extends TestCase
             'institution_name' => 'Demo University',
             'institution_type' => 'university',
             'consent' => true,
+            'consent_files' => true,
+            'policy_version' => '1.0',
+            'age_declaration' => '16_or_over',
         ], $override);
     }
 
@@ -50,6 +53,7 @@ class AuthTest extends TestCase
 
         $user = User::where('email', 'nimal.test@example.com')->first();
         $this->assertNotNull($user->consent_accepted_at);
+        $this->assertSame('16_or_over', $user->age_declaration);
         $this->assertNotSame('StrongPass123', $user->password);
         $this->assertTrue(Hash::check('StrongPass123', $user->password));
         $this->assertNotNull(PersonalAccessToken::first()->expires_at);
