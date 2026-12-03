@@ -1,18 +1,17 @@
-import { useEffect, useState } from 'react'
-import { api } from './lib/api'
+import { Routes, Route } from 'react-router-dom'
+import Layout from './components/Layout.jsx'
+import Home from './pages/Home.jsx'
+import Design from './pages/Design.jsx'
+import NotFound from './pages/NotFound.jsx'
 
 export default function App() {
-  const [status, setStatus] = useState('checking...')
-  useEffect(() => {
-    api.get('/ping').then(r => setStatus(r.data.status)).catch(() => setStatus('API unreachable'))
-  }, [])
   return (
-    <main className="min-h-screen grid place-items-center bg-brand-navy text-white">
-      <div className="text-center">
-        <h1 className="text-4xl font-bold">ON<span className="text-brand-gold">ENI</span></h1>
-        <p className="mt-2">Think | Research | Grow</p>
-        <p className="mt-6 text-sm">API: {status}</p>
-      </div>
-    </main>
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Home />} />
+        <Route path="design" element={<Design />} />
+        <Route path="*" element={<NotFound />} />
+      </Route>
+    </Routes>
   )
 }

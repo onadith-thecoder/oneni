@@ -1,6 +1,32 @@
+@import "@fontsource-variable/inter";
 @import "tailwindcss";
 
+/* ONENI colour tokens. Contrast ratios are in docs/decisions.md and the /design page.
+   Rule: teal and gold are fills with ink text only. Pink and violet are highlights, used sparingly.
+   The darker "-text" twins are for coloured text on light backgrounds (WCAG 2.2 SC 1.4.3, 4.5:1). */
 @theme {
-  --color-brand-navy: #171C27;
-  --color-brand-gold: #D9A441; /* replace with the exact star hex from Figma */
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1B2232;
+  --color-slate: #3A4559;
+  --color-page: #F7F8FA;
+  --color-teal: #4CC2B8;
+  --color-gold: #DDA640;
+  --color-pink: #FF3D9A;
+  --color-violet: #8B5CF6;
+
+  --color-teal-text: #16706A;
+  --color-violet-text: #6D3FD9;
+  --color-pink-text: #C2105F;
+  --color-danger: #C62828;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { background-color: var(--color-page); color: var(--color-ink); font-family: var(--font-sans); }
+  :focus-visible { outline: 3px solid var(--color-violet-text); outline-offset: 2px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
 }

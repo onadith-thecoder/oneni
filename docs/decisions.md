@@ -36,3 +36,4 @@ Message removal: the sender, the room's supervisor or an admin, with moderation 
 Consent is stored per purpose and policy version (consent_records), plus guardian consent for under-16 users (PDPA s.56) with hashed single-use links valid 7 days.
 Deleting an account anonymises the row and erases personal files; withdrawing consent uses the same route; consent proof is kept; supervisors must archive active rooms first.
 Audit logs are kept 12 months, then purged by audit:purge.
+removed test-only probe routes; web/.env untracked; Symfony advisories fixed by composer update; DB password rotated; APP_DEBUG=false; README and deployment notes written."
