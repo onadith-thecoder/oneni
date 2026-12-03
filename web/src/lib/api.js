@@ -1,6 +1,7 @@
 import axios from 'axios'
 
 const TOKEN_KEY = 'oneni_token'
+export const UNAUTHORIZED_EVENT = 'oneni:unauthorized'
 
 // The login token lives in localStorage (see docs/decisions.md for the trade-off).
 export const tokenStore = {
@@ -26,6 +27,20 @@ api.interceptors.request.use((config) => {
   if (token) config.headers.Authorization = `Bearer ${token}`
   return config
 })
+
+// If the server says our token is no longer valid (expired, revoked, user suspended),
+// forget it and tell the app so it can send the user to the login page.
+api.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    const url = error.config?.url ?? ''
+    if (error.response?.status === 401 && tokenStore.get() && url !== '/login') {
+      tokenStore.clear()
+      window.dispatchEvent(new Event(UNAUTHORIZED_EVENT))
+    }
+    return Promise.reject(error)
+  },
+)
 
 // Turns any failed request into { message, fields } that a page can show.
 export function apiError(error) {

@@ -1,16 +1,18 @@
 import { useEffect, useState } from 'react'
 import { api, apiError } from '../lib/api.js'
+import useAuth from '../context/useAuth.js'
 import Card from '../components/ui/Card.jsx'
 import Alert from '../components/ui/Alert.jsx'
-import Button from '../components/ui/Button.jsx'
+import ButtonLink from '../components/ui/ButtonLink.jsx'
 
 export default function Home() {
+  const { user } = useAuth()
   const [status, setStatus] = useState({ state: 'loading' })
 
   useEffect(() => {
     const controller = new AbortController()
     api
-      .get('/landing', { signal: controller.signal })
+      .get('/public/landing', { signal: controller.signal })
       .then(({ data }) => setStatus({ state: 'ok', data }))
       .catch((err) => {
         if (err.code !== 'ERR_CANCELED') setStatus({ state: 'error', message: apiError(err).message })
@@ -29,8 +31,14 @@ export default function Home() {
           ONENI helps school students and university freshers build real research skills in safe, supervisor-led rooms.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Button variant="gold" disabled>Create an account (coming in F3)</Button>
-          <Button variant="outline" disabled>Log in</Button>
+          {user ? (
+            <ButtonLink to="/app" variant="gold">Go to my area</ButtonLink>
+          ) : (
+            <>
+              <ButtonLink to="/register" variant="gold">Create an account</ButtonLink>
+              <ButtonLink to="/login" variant="outline">Log in</ButtonLink>
+            </>
+          )}
         </div>
       </section>
 

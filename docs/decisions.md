@@ -37,3 +37,7 @@ Consent is stored per purpose and policy version (consent_records), plus guardia
 Deleting an account anonymises the row and erases personal files; withdrawing consent uses the same route; consent proof is kept; supervisors must archive active rooms first.
 Audit logs are kept 12 months, then purged by audit:purge.
 removed test-only probe routes; web/.env untracked; Symfony advisories fixed by composer update; DB password rotated; APP_DEBUG=false; README and deployment notes written."
+Tailwind v4 tokens from the user's palette; teal and gold are fills with ink text only; darker text twins for coloured text on light backgrounds.
+Inter font installed locally (no Google Fonts), to avoid sending visitor IPs to a third party.
+Login token kept in localStorage (simple, survives refresh). The risk is theft through XSS, so the front end never renders raw HTML, and server tokens expire and are revoked on logout, password change and suspension. A safer design would use an httpOnly cookie, which is listed as future work.
+CORS limited to the front-end origin.
