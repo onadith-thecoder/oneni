@@ -41,3 +41,4 @@ Tailwind v4 tokens from the user's palette; teal and gold are fills with ink tex
 Inter font installed locally (no Google Fonts), to avoid sending visitor IPs to a third party.
 Login token kept in localStorage (simple, survives refresh). The risk is theft through XSS, so the front end never renders raw HTML, and server tokens expire and are revoked on logout, password change and suspension. A safer design would use an httpOnly cookie, which is listed as future work.
 CORS limited to the front-end origin.
+one nav list drives menus and routes; guards are for display only and the API enforces permissions; redirect after login limited to /app paths; expired tokens clear the session automatically.

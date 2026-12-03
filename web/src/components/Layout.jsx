@@ -1,16 +1,27 @@
 import { useState } from 'react'
-import { NavLink, Outlet, useNavigate } from 'react-router-dom'
+import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import useAuth from '../context/useAuth.js'
 import { menuFor } from '../lib/nav.js'
 import Button from './ui/Button.jsx'
 import ButtonLink from './ui/ButtonLink.jsx'
+import Marquee from './Marquee.jsx'
 
 const linkClass = ({ isActive }) =>
   `rounded px-2 py-1 text-sm font-medium hover:text-gold ${isActive ? 'text-gold underline underline-offset-4' : 'text-white'}`
 
+const publicLinks = [
+  ['/', 'Home', true],
+  ['/about', 'About', false],
+  ['/vision', 'Vision and mission', false],
+  ['/news', 'News', false],
+  ['/developer', 'Developer', false],
+  ['/contact', 'Contact', false],
+]
+
 export default function Layout() {
   const { user, logout } = useAuth()
   const navigate = useNavigate()
+  const location = useLocation()
   const [open, setOpen] = useState(false)
   const items = user ? menuFor(user) : []
 
@@ -34,12 +45,12 @@ export default function Layout() {
             <span className="text-xl font-extrabold tracking-wide text-white">
               <span className="text-gold" aria-hidden="true">★ </span>ONENI
             </span>
-            <span className="hidden text-xs text-teal sm:inline">Think | Research | Grow</span>
+            <span className="hidden text-xs text-teal xl:inline">Think | Research | Grow</span>
           </NavLink>
 
           <button
             type="button"
-            className="rounded border border-white/50 px-3 py-1 text-sm text-white md:hidden"
+            className="rounded border border-white/50 px-3 py-1 text-sm text-white lg:hidden"
             aria-expanded={open}
             aria-controls="main-nav"
             onClick={() => setOpen((o) => !o)}
@@ -51,10 +62,11 @@ export default function Layout() {
             id="main-nav"
             aria-label="Main"
             onClick={() => setOpen(false)}
-            className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-2 md:flex md:w-auto md:flex-row md:flex-wrap md:items-center`}
+            className={`${open ? 'flex' : 'hidden'} w-full flex-col gap-2 lg:flex lg:w-auto lg:flex-row lg:flex-wrap lg:items-center`}
           >
-            {!user && <NavLink to="/" end className={linkClass}>Home</NavLink>}
-            {!user && import.meta.env.DEV && <NavLink to="/design" className={linkClass}>Design</NavLink>}
+            {!user && publicLinks.map(([to, label, end]) => (
+              <NavLink key={to} to={to} end={end} className={linkClass}>{label}</NavLink>
+            ))}
             {items.map((p) => (
               <NavLink key={p.path} to={`/app/${p.path}`} className={linkClass}>{p.label}</NavLink>
             ))}
@@ -74,13 +86,19 @@ export default function Layout() {
         </div>
       </header>
 
+      {location.pathname === '/' && <Marquee />}
+
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
         <Outlet />
       </main>
 
       <footer className="bg-ink">
-        <div className="mx-auto max-w-6xl px-4 py-6 text-sm text-white/80">
-          <p>ONENI, a supervisor-guided research platform. Think | Research | Grow.</p>
+        <div className="mx-auto max-w-6xl px-4 py-6 text-center text-sm text-white/80">
+          <nav aria-label="Footer" className="flex flex-wrap justify-center gap-x-5 gap-y-2">
+            <Link to="/privacy" className="font-semibold text-white underline hover:text-gold">Privacy Policy</Link>
+            {import.meta.env.DEV && <Link to="/design" className="underline hover:text-gold">Design (dev only)</Link>}
+          </nav>
+          <p className="mt-4">ONENI, a supervisor-guided research platform. Think | Research | Grow.</p>
           <p className="mt-1">Final-year project, Canterbury Christ Church University (Saegis Campus).</p>
         </div>
       </footer>
