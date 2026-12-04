@@ -83,10 +83,14 @@ export default function AccountStatus() {
         </Alert>
       )}
 
-      {user.role === 'student' && (
-        <Alert kind="info" title="Under 16?">
-          A parent or guardian must also agree. They get an email with a link. The admin can approve your account only after they agree.
-        </Alert>
+      {user.age_declaration === 'under_16' && (
+        user.guardian_consented ? (
+          <Alert kind="success" title="Your parent or guardian has agreed">The admin can now review your account.</Alert>
+        ) : (
+          <Alert kind="attention" title="Waiting for your parent or guardian">
+            We emailed them a link. The admin can approve your account only after they agree.
+          </Alert>
+        )
       )}
 
       <EmailStep user={user} />

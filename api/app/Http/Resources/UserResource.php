@@ -22,6 +22,8 @@ class UserResource extends JsonResource
             'email_verified' => $this->email_verified_at !== null,
             'institution_name' => $this->institution_name,
             'institution_type' => $this->institution_type,
+            'age_declaration' => $this->age_declaration,
+            'guardian_consented' => $this->guardianConsent?->consented_at !== null,
         ];
     }
 }

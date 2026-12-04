@@ -48,3 +48,7 @@ The forgot-password form shows the same message whether or not the account exist
 The reset page accepts the token from the link path or the query string, and asks for the email when the link has none. Reset links work once.
 Email verification happens on the API through a signed link. The front end only shows the /email-verified result page and refreshes the user.
 The password checklist is one shared component (PasswordRules) used by registration and reset, so both show the same rules.
+Video verification is recorded in the browser with the standard MediaRecorder API. No paid tools are used, and recording stops after 20 seconds.
+The camera is switched off when the recording stops, is cancelled, or the person leaves the page.
+The account status page is one page that shows the current step (email, documents, video), a rejection reason, or the waiting state.
+Account deletion needs the password and the typed word DELETE. The data export is downloaded as a JSON file.

@@ -43,3 +43,6 @@ Then run `php artisan config:cache` and `php artisan route:cache`. After any `.e
 3. Notify the supervisor and, once the Sri Lanka Data Protection Authority is operating, follow its rules on notification.
 4. Tell affected users plainly what happened and what to do.
 5. Record the incident and the fix.
+
+## 8. Camera access
+- browsers allow the camera only on localhost or on HTTPS, so the live site must use HTTPS for the video step.
