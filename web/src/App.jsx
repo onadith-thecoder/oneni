@@ -8,6 +8,8 @@ import AppHome from './pages/AppHome.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import Contact from './pages/Contact.jsx'
 import Developer from './pages/Developer.jsx'
+import EmailVerified from './pages/EmailVerified.jsx'
+import ForgotPassword from './pages/ForgotPassword.jsx'
 import GuardianConsent from './pages/GuardianConsent.jsx'
 import Design from './pages/Design.jsx'
 import Home from './pages/Home.jsx'
@@ -17,6 +19,7 @@ import NewsDetail from './pages/NewsDetail.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Register from './pages/Register.jsx'
+import ResetPassword from './pages/ResetPassword.jsx'
 import Vision from './pages/Vision.jsx'
 
 export default function App() {
@@ -34,7 +37,10 @@ export default function App() {
         <Route path="login" element={<Login />} />
         <Route path="register" element={<Register />} />
         <Route path="guardian-consent" element={<GuardianConsent />} />
-        <Route path="forgot-password" element={<ComingSoon title="Forgot your password?" phase="F3" />} />
+        <Route path="forgot-password" element={<ForgotPassword />} />
+        <Route path="reset-password" element={<ResetPassword />} />
+        <Route path="reset-password/:token" element={<ResetPassword />} />
+        <Route path="email-verified" element={<EmailVerified />} />
         <Route path="design" element={<Design />} />
 
         <Route path="app" element={<RequireAuth />}>

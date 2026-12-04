@@ -16,6 +16,8 @@ export default function Login() {
   const [submitting, setSubmitting] = useState(false)
   const [error, setError] = useState(null)
 
+  const notice = typeof location.state?.notice === 'string' ? location.state.notice : null
+
   // Only go back to a page inside the app, never to an outside address.
   const from = typeof location.state?.from === 'string' && location.state.from.startsWith('/app') ? location.state.from : null
   if (user) return <Navigate to={from ?? homePath(user)} replace />
@@ -38,6 +40,7 @@ export default function Login() {
       <p className="mt-1 text-sm text-slate">Welcome back to ONENI.</p>
 
       <form onSubmit={handleSubmit} className="mt-6 space-y-4" noValidate>
+        {notice && !error && <Alert kind="success" title="Done">{notice}</Alert>}
         {error && <Alert kind="error" title="Could not log in">{error}</Alert>}
         <Input label="Email address" type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
         <Input label="Password" type="password" autoComplete="current-password" required value={password} onChange={(e) => setPassword(e.target.value)} />

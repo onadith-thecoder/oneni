@@ -10,6 +10,7 @@ import Card from '../components/ui/Card.jsx'
 import ChoiceGroup from '../components/ui/ChoiceGroup.jsx'
 import Input from '../components/ui/Input.jsx'
 import ConsentDialog from '../components/ConsentDialog.jsx'
+import PasswordRules from '../components/PasswordRules.jsx'
 
 const roles = [
   { value: 'student', label: 'Student' },
@@ -59,23 +60,6 @@ function validate(f) {
     }
   }
   return e
-}
-
-function PasswordRules({ value }) {
-  const rules = [
-    ['At least 10 characters', value.length >= 10],
-    ['Contains letters', /[A-Za-z]/.test(value)],
-    ['Contains numbers', /\d/.test(value)],
-  ]
-  return (
-    <ul className="mt-1 space-y-0.5 text-xs" aria-label="Password rules">
-      {rules.map(([text, met]) => (
-        <li key={text} className={met ? 'font-semibold text-teal-text' : 'text-slate'}>
-          <span aria-hidden="true">{met ? '✓ ' : '○ '}</span>{text}{met && <span className="sr-only"> (done)</span>}
-        </li>
-      ))}
-    </ul>
-  )
 }
 
 export default function Register() {
