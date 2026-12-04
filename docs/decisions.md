@@ -44,3 +44,7 @@ CORS limited to the front-end origin.
 One nav list drives menus and routes; guards are for display only and the API enforces permissions; redirect after login limited to /app paths; expired tokens clear the session automatically.
 Privacy policy served from the API and rendered with react-markdown (raw HTML disabled); news bodies shown as plain text; public pages use only public endpoints; contact emails kept in src/config/site.js.
 Consent pop-up has two separate ticks and creates the account only after agreement; policy version read from the API; guardian consent page uses POST only; no-referrer policy added to protect link tokens.
+The forgot-password form shows the same message whether or not the account exists, to prevent account enumeration.
+The reset page accepts the token from the link path or the query string, and asks for the email when the link has none. Reset links work once.
+Email verification happens on the API through a signed link. The front end only shows the /email-verified result page and refreshes the user.
+The password checklist is one shared component (PasswordRules) used by registration and reset, so both show the same rules.

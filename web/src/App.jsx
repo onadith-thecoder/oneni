@@ -4,6 +4,7 @@ import RequireAuth from './components/RequireAuth.jsx'
 import RequireRole from './components/RequireRole.jsx'
 import { appPages } from './lib/nav.js'
 import About from './pages/About.jsx'
+import AccountStatus from './pages/AccountStatus.jsx'
 import AppHome from './pages/AppHome.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import Contact from './pages/Contact.jsx'
@@ -14,6 +15,7 @@ import GuardianConsent from './pages/GuardianConsent.jsx'
 import Design from './pages/Design.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
+import MyAccount from './pages/MyAccount.jsx'
 import News from './pages/News.jsx'
 import NewsDetail from './pages/NewsDetail.jsx'
 import NotFound from './pages/NotFound.jsx'
@@ -21,6 +23,12 @@ import Privacy from './pages/Privacy.jsx'
 import Register from './pages/Register.jsx'
 import ResetPassword from './pages/ResetPassword.jsx'
 import Vision from './pages/Vision.jsx'
+
+// Pages that are built so far. Everything else in appPages still shows the placeholder.
+const pageElements = {
+  status: <AccountStatus />,
+  account: <MyAccount />,
+}
 
 export default function App() {
   return (
@@ -51,7 +59,7 @@ export default function App() {
               path={p.path}
               element={
                 <RequireRole roles={p.roles} approvedOnly={p.approvedOnly}>
-                  <ComingSoon title={p.label} phase={p.phase} />
+                  {pageElements[p.path] ?? <ComingSoon title={p.label} phase={p.phase} />}
                 </RequireRole>
               }
             />
