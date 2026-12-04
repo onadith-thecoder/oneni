@@ -45,15 +45,15 @@ api.interceptors.response.use(
 // Turns any failed request into { message, fields } that a page can show.
 export function apiError(error) {
   if (!error.response) {
-    return { message: 'Cannot reach the server. Check your connection and try again.', fields: {} }
+    return { message: 'Cannot reach the server. Check your connection and try again.', fields: {}, status: 0, code: null }
   }
   const { status, data } = error.response
   if (status === 429) {
-    return { message: 'Too many attempts. Please wait a minute and try again.', fields: {} }
+    return { message: 'Too many attempts. Please wait a minute and try again.', fields: {}, status, code: null }
   }
   const fields = {}
   if (status === 422 && data && data.errors) {
     for (const [name, messages] of Object.entries(data.errors)) fields[name] = messages[0]
   }
-  return { message: (data && data.message) || 'Something went wrong. Please try again.', fields }
+  return { message: (data && data.message) || 'Something went wrong. Please try again.', fields, status, code: (data && data.code) || null }
 }

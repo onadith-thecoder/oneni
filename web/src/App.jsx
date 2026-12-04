@@ -8,6 +8,7 @@ import AppHome from './pages/AppHome.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import Contact from './pages/Contact.jsx'
 import Developer from './pages/Developer.jsx'
+import GuardianConsent from './pages/GuardianConsent.jsx'
 import Design from './pages/Design.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
@@ -15,6 +16,7 @@ import News from './pages/News.jsx'
 import NewsDetail from './pages/NewsDetail.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Privacy from './pages/Privacy.jsx'
+import Register from './pages/Register.jsx'
 import Vision from './pages/Vision.jsx'
 
 export default function App() {
@@ -30,7 +32,8 @@ export default function App() {
         <Route path="contact" element={<Contact />} />
         <Route path="privacy" element={<Privacy />} />
         <Route path="login" element={<Login />} />
-        <Route path="register" element={<ComingSoon title="Create your account" phase="F3" />} />
+        <Route path="register" element={<Register />} />
+        <Route path="guardian-consent" element={<GuardianConsent />} />
         <Route path="forgot-password" element={<ComingSoon title="Forgot your password?" phase="F3" />} />
         <Route path="design" element={<Design />} />
 
