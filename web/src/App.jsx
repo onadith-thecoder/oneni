@@ -22,11 +22,14 @@ import NotFound from './pages/NotFound.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Register from './pages/Register.jsx'
 import ResetPassword from './pages/ResetPassword.jsx'
+import RoomPage from './pages/RoomPage.jsx'
+import Rooms from './pages/Rooms.jsx'
 import Vision from './pages/Vision.jsx'
 
 // Pages that are built so far. Everything else in appPages still shows the placeholder.
 const pageElements = {
   status: <AccountStatus />,
+  rooms: <Rooms />,
   account: <MyAccount />,
 }
 
@@ -64,6 +67,10 @@ export default function App() {
               }
             />
           ))}
+          <Route
+            path="rooms/:roomId"
+            element={<RequireRole roles={['supervisor', 'student']} approvedOnly><RoomPage /></RequireRole>}
+          />
         </Route>
 
         <Route path="*" element={<NotFound />} />
