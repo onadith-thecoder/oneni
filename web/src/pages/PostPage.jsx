@@ -7,6 +7,7 @@ import Alert from '../components/ui/Alert.jsx'
 import ButtonLink from '../components/ui/ButtonLink.jsx'
 import Card from '../components/ui/Card.jsx'
 import CommentsSection from '../components/posts/CommentsSection.jsx'
+import ReportButton from '../components/posts/ReportButton.jsx'
 import LikeButton from '../components/posts/LikeButton.jsx'
 import VersionHistory from '../components/posts/VersionHistory.jsx'
 
@@ -94,6 +95,7 @@ function PostView({ post, onReload }) {
 
       <div className="flex flex-wrap items-center gap-4">
         <LikeButton key={post.id} postId={post.id} initialLiked={post.liked_by_me} initialCount={post.likes_count} isMine={post.is_mine} />
+        {!post.is_mine && <ReportButton targetType="post" targetId={post.id} label="Report this post" />}
         {post.is_mine && !archived && post.status === 'active' && user.role === 'student' && (
           <ButtonLink to={`/app/posts/${post.id}/edit`} variant="outline">Edit (send a new version)</ButtonLink>
         )}

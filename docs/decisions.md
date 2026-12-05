@@ -52,3 +52,11 @@ Video verification is recorded in the browser with the standard MediaRecorder AP
 The camera is switched off when the recording stops, is cancelled, or the person leaves the page.
 The account status page is one page that shows the current step (email, documents, video), a rejection reason, or the waiting state.
 Account deletion needs the password and the typed word DELETE. The data export is downloaded as a JSON file.
+Room tabs are links (?tab=members), so the address shows which tab is open and the back button works.
+Only the room's supervisor sees the room code. The API sends it to the owner only, and the screen never shows it to students.
+Join failures show one message for every cause, so codes and approved-email lists can't be probed.
+Link resources open only when they start with https://, and they open in a new tab with noopener noreferrer.
+A post edit is sent as a new version and waits for the supervisor's approval. The approved version stays visible until then.
+User text (titles, descriptions, comments) is shown as plain text, and the screens also refuse text that looks like HTML tags before sending.
+Image and abstract links are short-lived signed links from the API. The screens never build file paths themselves.
+Likes use PUT and DELETE, so repeating a request is harmless.

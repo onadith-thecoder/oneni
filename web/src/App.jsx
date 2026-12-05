@@ -25,6 +25,7 @@ import NotFound from './pages/NotFound.jsx'
 import Privacy from './pages/Privacy.jsx'
 import Register from './pages/Register.jsx'
 import ResetPassword from './pages/ResetPassword.jsx'
+import ReviewPlatform from './pages/ReviewPlatform.jsx'
 import RoomPage from './pages/RoomPage.jsx'
 import Rooms from './pages/Rooms.jsx'
 import Vision from './pages/Vision.jsx'
@@ -33,6 +34,7 @@ import Vision from './pages/Vision.jsx'
 const pageElements = {
   status: <AccountStatus />,
   rooms: <Rooms />,
+  review: <ReviewPlatform />,
   account: <MyAccount />,
 }
 

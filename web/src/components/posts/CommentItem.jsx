@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { api, apiError } from '../../lib/api.js'
 import { formatDate } from '../../lib/format.js'
 import Button from '../ui/Button.jsx'
+import ReportButton from './ReportButton.jsx'
 import CommentForm from './CommentForm.jsx'
 
 // Comment text is shown as plain text. React never turns it into HTML.
@@ -36,6 +37,7 @@ export default function CommentItem({ comment, postId, canDelete, canReply, onCh
         {error && <p role="alert" className="mt-2 text-sm font-medium text-danger">{error}</p>}
         <div className="mt-3 flex flex-wrap items-center gap-2">
           {canReply && !comment.parent_id && !replying && <Button variant="outline" onClick={() => setReplying(true)}>Reply</Button>}
+          {!comment.is_mine && <ReportButton targetType="comment" targetId={comment.id} />}
           {mayDelete && !confirming && <Button variant="outline" onClick={() => setConfirming(true)}>Delete</Button>}
           {confirming && (
             <>
