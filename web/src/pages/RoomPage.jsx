@@ -7,6 +7,7 @@ import { roomSummary } from '../lib/rooms.js'
 import Alert from '../components/ui/Alert.jsx'
 import Button from '../components/ui/Button.jsx'
 import Card from '../components/ui/Card.jsx'
+import PostsTab from '../components/rooms/PostsTab.jsx'
 import MembersTab from '../components/rooms/MembersTab.jsx'
 import ResourcesTab from '../components/rooms/ResourcesTab.jsx'
 import RoomCode from '../components/rooms/RoomCode.jsx'
@@ -14,6 +15,7 @@ import RoomTabs from '../components/rooms/RoomTabs.jsx'
 
 const TABS = [
   { key: 'overview', label: 'Overview' },
+  { key: 'posts', label: 'Posts' },
   { key: 'members', label: 'Members' },
   { key: 'resources', label: 'Resources' },
 ]
@@ -94,6 +96,7 @@ export default function RoomPage() {
           )}
         </div>
       )}
+      {tab === 'posts' && <PostsTab roomId={room.id} archived={archived} />}
       {tab === 'members' && <MembersTab roomId={room.id} />}
       {tab === 'resources' && <ResourcesTab roomId={room.id} />}
     </div>

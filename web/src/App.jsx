@@ -9,12 +9,15 @@ import AppHome from './pages/AppHome.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import Contact from './pages/Contact.jsx'
 import Developer from './pages/Developer.jsx'
+import EditPost from './pages/EditPost.jsx'
 import EmailVerified from './pages/EmailVerified.jsx'
 import ForgotPassword from './pages/ForgotPassword.jsx'
 import GuardianConsent from './pages/GuardianConsent.jsx'
 import Design from './pages/Design.jsx'
 import Home from './pages/Home.jsx'
 import Login from './pages/Login.jsx'
+import NewPost from './pages/NewPost.jsx'
+import PostPage from './pages/PostPage.jsx'
 import MyAccount from './pages/MyAccount.jsx'
 import News from './pages/News.jsx'
 import NewsDetail from './pages/NewsDetail.jsx'
@@ -67,10 +70,10 @@ export default function App() {
               }
             />
           ))}
-          <Route
-            path="rooms/:roomId"
-            element={<RequireRole roles={['supervisor', 'student']} approvedOnly><RoomPage /></RequireRole>}
-          />
+          <Route path="rooms/:roomId" element={<RequireRole roles={['supervisor', 'student']} approvedOnly><RoomPage /></RequireRole>} />
+          <Route path="rooms/:roomId/posts/new" element={<RequireRole roles={['student']} approvedOnly><NewPost /></RequireRole>} />
+          <Route path="posts/:postId" element={<RequireRole roles={['supervisor', 'student']} approvedOnly><PostPage /></RequireRole>} />
+          <Route path="posts/:postId/edit" element={<RequireRole roles={['student']} approvedOnly><EditPost /></RequireRole>} />
         </Route>
 
         <Route path="*" element={<NotFound />} />
