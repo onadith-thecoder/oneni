@@ -106,13 +106,15 @@ class PostVersionController extends Controller
         return response()->json(['version' => new PostVersionResource($version->load('images'), true)]);
     }
 
-    /** A failed email must not undo the decision. */
+    /** The email is sent after the answer is returned, and a failed email must not undo the decision. */
     private function tell(Post $post, string $status, string $title, ?string $reason = null): void
     {
-        try {
-            $post->author->notify(new VersionReviewed($status, $title, $reason));
-        } catch (\Throwable $e) {
-            report($e);
-        }
+        defer(function () use ($post, $status, $title, $reason) {
+            try {
+                $post->author->notify(new VersionReviewed($status, $title, $reason));
+            } catch (\Throwable $e) {
+                report($e);
+            }
+        });
     }
 }

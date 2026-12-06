@@ -7,6 +7,8 @@ import { roomSummary } from '../lib/rooms.js'
 import Alert from '../components/ui/Alert.jsx'
 import Button from '../components/ui/Button.jsx'
 import Card from '../components/ui/Card.jsx'
+import ApprovedEmailsTab from '../components/rooms/ApprovedEmailsTab.jsx'
+import ReviewQueueTab from '../components/rooms/ReviewQueueTab.jsx'
 import ChatTab from '../components/rooms/ChatTab.jsx'
 import PostsTab from '../components/rooms/PostsTab.jsx'
 import MembersTab from '../components/rooms/MembersTab.jsx'
@@ -17,9 +19,11 @@ import RoomTabs from '../components/rooms/RoomTabs.jsx'
 const TABS = [
   { key: 'overview', label: 'Overview' },
   { key: 'posts', label: 'Posts' },
+  { key: 'queue', label: 'Review queue', ownerOnly: true },
   { key: 'chat', label: 'Chat' },
   { key: 'members', label: 'Members' },
   { key: 'resources', label: 'Resources' },
+  { key: 'emails', label: 'Approved emails', ownerOnly: true },
 ]
 
 export default function RoomPage() {
@@ -30,8 +34,6 @@ export default function RoomPage() {
   const [busy, setBusy] = useState(false)
   const [actionError, setActionError] = useState(null)
   const result = useFetch(`/rooms/${roomId}`, reload)
-
-  const tab = TABS.some((t) => t.key === query.get('tab')) ? query.get('tab') : 'overview'
 
   if (result.state === 'loading') return <p role="status" className="text-slate">Loading...</p>
   if (result.state === 'error') {
@@ -47,6 +49,8 @@ export default function RoomPage() {
   const room = result.data.room
   const archived = room.status === 'archived'
   const isOwner = user.role === 'supervisor' && Boolean(room.room_code)
+  const tabs = TABS.filter((t) => !t.ownerOnly || isOwner)
+  const tab = tabs.some((t) => t.key === query.get('tab')) ? query.get('tab') : 'overview'
 
   async function setStatus(action) {
     setBusy(true); setActionError(null)
@@ -70,7 +74,7 @@ export default function RoomPage() {
         <p className="mt-1 text-slate">{roomSummary(room)}</p>
       </div>
 
-      <RoomTabs roomId={room.id} tabs={TABS} current={tab} />
+      <RoomTabs roomId={room.id} tabs={tabs} current={tab} />
 
       {tab === 'overview' && (
         <div className="space-y-4">
@@ -100,8 +104,10 @@ export default function RoomPage() {
       )}
       {tab === 'posts' && <PostsTab roomId={room.id} archived={archived} />}
       {tab === 'chat' && <ChatTab roomId={room.id} />}
-      {tab === 'members' && <MembersTab roomId={room.id} />}
-      {tab === 'resources' && <ResourcesTab roomId={room.id} />}
+      {tab === 'queue' && <ReviewQueueTab roomId={room.id} />}
+      {tab === 'members' && <MembersTab roomId={room.id} isOwner={isOwner} />}
+      {tab === 'resources' && <ResourcesTab roomId={room.id} isOwner={isOwner} />}
+      {tab === 'emails' && <ApprovedEmailsTab roomId={room.id} />}
     </div>
   )
 }

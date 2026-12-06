@@ -8,6 +8,8 @@ import ButtonLink from '../components/ui/ButtonLink.jsx'
 import Card from '../components/ui/Card.jsx'
 import CommentsSection from '../components/posts/CommentsSection.jsx'
 import ReportButton from '../components/posts/ReportButton.jsx'
+import RatingForm from '../components/posts/RatingForm.jsx'
+import VersionReviewCard from '../components/posts/VersionReviewCard.jsx'
 import LikeButton from '../components/posts/LikeButton.jsx'
 import VersionHistory from '../components/posts/VersionHistory.jsx'
 
@@ -84,10 +86,18 @@ function PostView({ post, onReload }) {
         <Alert kind="info" title="Your edit is waiting for approval">The supervisor will review "{post.pending_version.title}". The current version stays visible until then.</Alert>
       )}
 
-      {privileged && post.rating && (
+      {user.role === 'supervisor' && post.pending_version && (
+        <section aria-labelledby="pending-heading" className="space-y-3">
+          <h2 id="pending-heading" className="text-xl font-bold">An edit is waiting for your review</h2>
+          <VersionReviewCard version={post.pending_version} onDone={onReload} onRefresh={onReload} />
+        </section>
+      )}
+
+      {user.role === 'supervisor' && post.status === 'active' && <RatingForm postId={post.id} rating={post.rating} onSaved={onReload} />}
+      {post.is_mine && post.rating && (
         <Card>
           <h2 className="text-lg font-bold">Supervisor's rating</h2>
-          <p className="mt-1 text-2xl font-bold">{post.rating.score}</p>
+          <p className="mt-1 text-2xl font-bold">{post.rating.score} / 10</p>
           {post.rating.feedback && <p className="mt-1 whitespace-pre-line">{post.rating.feedback}</p>}
           <p className="mt-1 text-xs text-slate">Only you and the supervisor can see this.</p>
         </Card>
