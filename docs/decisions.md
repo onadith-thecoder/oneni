@@ -60,3 +60,11 @@ A post edit is sent as a new version and waits for the supervisor's approval. Th
 User text (titles, descriptions, comments) is shown as plain text, and the screens also refuse text that looks like HTML tags before sending.
 Image and abstract links are short-lived signed links from the API. The screens never build file paths themselves.
 Likes use PUT and DELETE, so repeating a request is harmless.
+Chat uses polling (every 5 seconds, asking only for messages newer than the last one) instead of WebSockets. This is simpler and cheaper to host, and fine for classroom-size rooms.
+Polling pauses while the browser tab is hidden and slows down after a "too many requests" reply, to protect the server.
+A report sends only the item type, the item id and a reason. The reporter can see only what they are allowed to see, and the admin reviews every report.
+Platform reviews are plain text, and every edit goes back to "pending" for the admin, so edits can't bypass moderation.
+Supervisor tools show only to the room's owner, and the API still checks ownership on every call, so hiding a button is never the only protection.
+Pasted email lists are cleaned on screen (lower-case, no duplicates, invalid ones refused) before one request is sent.
+Removing a member also removes their approved email, so the supervisor decides explicitly whether a student may come back.
+Approving or rejecting an edit can be done from the review queue or from the post page, and the student is told by email in both cases.

@@ -9,6 +9,12 @@ import AppHome from './pages/AppHome.jsx'
 import ComingSoon from './pages/ComingSoon.jsx'
 import Contact from './pages/Contact.jsx'
 import Developer from './pages/Developer.jsx'
+import AdminNews from './pages/admin/News.jsx'
+import AdminReports from './pages/admin/Reports.jsx'
+import AdminReviews from './pages/admin/Reviews.jsx'
+import AdminUsers from './pages/admin/Users.jsx'
+import AdminVerifications from './pages/admin/Verifications.jsx'
+import ReviewApplicant from './pages/admin/ReviewApplicant.jsx'
 import EditPost from './pages/EditPost.jsx'
 import EmailVerified from './pages/EmailVerified.jsx'
 import ForgotPassword from './pages/ForgotPassword.jsx'
@@ -36,6 +42,11 @@ const pageElements = {
   rooms: <Rooms />,
   review: <ReviewPlatform />,
   account: <MyAccount />,
+  'admin/verifications': <AdminVerifications />,
+  'admin/users': <AdminUsers />,
+  'admin/reports': <AdminReports />,
+  'admin/reviews': <AdminReviews />,
+  'admin/news': <AdminNews />,
 }
 
 export default function App() {
@@ -75,6 +86,7 @@ export default function App() {
           <Route path="rooms/:roomId" element={<RequireRole roles={['supervisor', 'student']} approvedOnly><RoomPage /></RequireRole>} />
           <Route path="rooms/:roomId/posts/new" element={<RequireRole roles={['student']} approvedOnly><NewPost /></RequireRole>} />
           <Route path="posts/:postId" element={<RequireRole roles={['supervisor', 'student']} approvedOnly><PostPage /></RequireRole>} />
+          <Route path="admin/verifications/:userId" element={<RequireRole roles={['admin']} approvedOnly><ReviewApplicant /></RequireRole>} />
           <Route path="posts/:postId/edit" element={<RequireRole roles={['student']} approvedOnly><EditPost /></RequireRole>} />
         </Route>
 

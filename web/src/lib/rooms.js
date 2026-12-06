@@ -1,8 +1,9 @@
 // Small helpers for the room screens.
 
-// The API returns a paginated list as { data: [...], meta: { current_page, last_page, total } }.
+// The API returns a paginated list either as { data: [...], meta: { current_page, last_page, total } }
+// or (admin lists) as { data: [...], current_page, last_page, total }. Both are read here.
 export function pageInfo(data) {
-  const meta = data?.meta ?? {}
+  const meta = data?.meta ?? data ?? {}
   return { page: meta.current_page ?? 1, lastPage: meta.last_page ?? 1, total: meta.total ?? null }
 }
 
