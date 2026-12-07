@@ -14,7 +14,7 @@ export default function News() {
       {result.state === 'error' && <Alert kind="error" title="Could not load the news">{result.message}</Alert>}
       {result.state === 'ok' && items.length === 0 && <p className="text-slate">No news yet. Check back soon.</p>}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        {items.map((n) => <NewsCard key={n.id} item={n} />)}
+        {items.map((n) => <NewsCard key={n.id} item={n} heading="h2" />)}
       </div>
     </div>
   )

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { Suspense, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import useAuth from '../context/useAuth.js'
 import { menuFor } from '../lib/nav.js'
@@ -97,7 +97,10 @@ export default function Layout() {
       {location.pathname === '/' && <Marquee />}
 
       <main id="main" className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">
-        <Outlet />
+        {/* Each page is loaded the first time it is opened, so the first visit downloads less. */}
+        <Suspense fallback={<p role="status" className="py-10 text-center text-slate">Loading...</p>}>
+          <Outlet />
+        </Suspense>
       </main>
 
       <footer className="mt-8 bg-ink text-white">

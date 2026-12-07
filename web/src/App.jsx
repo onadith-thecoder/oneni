@@ -1,43 +1,44 @@
+import { lazy } from 'react'
 import { Routes, Route } from 'react-router-dom'
 import Layout from './components/Layout.jsx'
 import RequireAuth from './components/RequireAuth.jsx'
 import RequireRole from './components/RequireRole.jsx'
 import { appPages } from './lib/nav.js'
-import About from './pages/About.jsx'
-import AccountStatus from './pages/AccountStatus.jsx'
-import AppHome from './pages/AppHome.jsx'
-import ComingSoon from './pages/ComingSoon.jsx'
-import Contact from './pages/Contact.jsx'
-import ContactRequests from './pages/ContactRequests.jsx'
-import PublicDashboard from './pages/PublicDashboard.jsx'
-import PublicPostPage from './pages/PublicPostPage.jsx'
-import Developer from './pages/Developer.jsx'
-import AdminNews from './pages/admin/News.jsx'
-import AdminReports from './pages/admin/Reports.jsx'
-import AdminReviews from './pages/admin/Reviews.jsx'
-import AdminUsers from './pages/admin/Users.jsx'
-import AdminVerifications from './pages/admin/Verifications.jsx'
-import ReviewApplicant from './pages/admin/ReviewApplicant.jsx'
-import EditPost from './pages/EditPost.jsx'
-import EmailVerified from './pages/EmailVerified.jsx'
-import ForgotPassword from './pages/ForgotPassword.jsx'
-import GuardianConsent from './pages/GuardianConsent.jsx'
-import Design from './pages/Design.jsx'
+const About = lazy(() => import('./pages/About.jsx'))
+const AccountStatus = lazy(() => import('./pages/AccountStatus.jsx'))
+const AppHome = lazy(() => import('./pages/AppHome.jsx'))
+const ComingSoon = lazy(() => import('./pages/ComingSoon.jsx'))
+const Contact = lazy(() => import('./pages/Contact.jsx'))
+const ContactRequests = lazy(() => import('./pages/ContactRequests.jsx'))
+const PublicDashboard = lazy(() => import('./pages/PublicDashboard.jsx'))
+const PublicPostPage = lazy(() => import('./pages/PublicPostPage.jsx'))
+const Developer = lazy(() => import('./pages/Developer.jsx'))
+const AdminNews = lazy(() => import('./pages/admin/News.jsx'))
+const AdminReports = lazy(() => import('./pages/admin/Reports.jsx'))
+const AdminReviews = lazy(() => import('./pages/admin/Reviews.jsx'))
+const AdminUsers = lazy(() => import('./pages/admin/Users.jsx'))
+const AdminVerifications = lazy(() => import('./pages/admin/Verifications.jsx'))
+const ReviewApplicant = lazy(() => import('./pages/admin/ReviewApplicant.jsx'))
+const EditPost = lazy(() => import('./pages/EditPost.jsx'))
+const EmailVerified = lazy(() => import('./pages/EmailVerified.jsx'))
+const ForgotPassword = lazy(() => import('./pages/ForgotPassword.jsx'))
+const GuardianConsent = lazy(() => import('./pages/GuardianConsent.jsx'))
+const Design = lazy(() => import('./pages/Design.jsx'))
 import Home from './pages/Home.jsx'
-import Login from './pages/Login.jsx'
-import NewPost from './pages/NewPost.jsx'
-import PostPage from './pages/PostPage.jsx'
-import MyAccount from './pages/MyAccount.jsx'
-import News from './pages/News.jsx'
-import NewsDetail from './pages/NewsDetail.jsx'
+const Login = lazy(() => import('./pages/Login.jsx'))
+const NewPost = lazy(() => import('./pages/NewPost.jsx'))
+const PostPage = lazy(() => import('./pages/PostPage.jsx'))
+const MyAccount = lazy(() => import('./pages/MyAccount.jsx'))
+const News = lazy(() => import('./pages/News.jsx'))
+const NewsDetail = lazy(() => import('./pages/NewsDetail.jsx'))
 import NotFound from './pages/NotFound.jsx'
-import Privacy from './pages/Privacy.jsx'
-import Register from './pages/Register.jsx'
-import ResetPassword from './pages/ResetPassword.jsx'
-import ReviewPlatform from './pages/ReviewPlatform.jsx'
-import RoomPage from './pages/RoomPage.jsx'
-import Rooms from './pages/Rooms.jsx'
-import Vision from './pages/Vision.jsx'
+const Privacy = lazy(() => import('./pages/Privacy.jsx'))
+const Register = lazy(() => import('./pages/Register.jsx'))
+const ResetPassword = lazy(() => import('./pages/ResetPassword.jsx'))
+const ReviewPlatform = lazy(() => import('./pages/ReviewPlatform.jsx'))
+const RoomPage = lazy(() => import('./pages/RoomPage.jsx'))
+const Rooms = lazy(() => import('./pages/Rooms.jsx'))
+const Vision = lazy(() => import('./pages/Vision.jsx'))
 
 // Pages that are built so far. Everything else in appPages still shows the placeholder.
 const pageElements = {

@@ -22,7 +22,7 @@ export default function Marquee() {
   const [paused, setPaused] = useState(false)
 
   return (
-    <div className="relative bg-gold text-ink">
+    <div role="region" aria-label="ONENI motto" className="relative bg-gold text-ink">
       <p className="sr-only">Think, Research, Grow</p>
       <div className="overflow-hidden py-2.5" aria-hidden="true">
         <div className="marquee-track flex w-max" style={{ animationPlayState: paused ? 'paused' : 'running' }}>
