@@ -5,7 +5,7 @@ import Alert from '../ui/Alert.jsx'
 import Button from '../ui/Button.jsx'
 import Textarea from '../ui/Textarea.jsx'
 
-export default function CommentForm({ postId, parentId = null, label = 'Add a comment', onSaved, onCancel }) {
+export default function CommentForm({ postId, parentId = null, label = 'Add a comment', basePath = '/posts', onSaved, onCancel }) {
   const [body, setBody] = useState('')
   const [error, setError] = useState(null)
   const [formError, setFormError] = useState(null)
@@ -20,7 +20,7 @@ export default function CommentForm({ postId, parentId = null, label = 'Add a co
     setError(null)
     setBusy(true)
     try {
-      await api.post(`/posts/${postId}/comments`, { body: body.trim(), parent_id: parentId })
+      await api.post(`${basePath}/${postId}/comments`, { body: body.trim(), parent_id: parentId })
       setBody('')
       onSaved()
     } catch (err) {

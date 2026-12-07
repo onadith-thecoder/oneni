@@ -6,7 +6,7 @@ import ReportButton from './ReportButton.jsx'
 import CommentForm from './CommentForm.jsx'
 
 // Comment text is shown as plain text. React never turns it into HTML.
-export default function CommentItem({ comment, postId, canDelete, canReply, onChanged }) {
+export default function CommentItem({ comment, postId, canDelete, canReply, onChanged, basePath = '/posts' }) {
   const [replying, setReplying] = useState(false)
   const [confirming, setConfirming] = useState(false)
   const [busy, setBusy] = useState(false)
@@ -50,14 +50,14 @@ export default function CommentItem({ comment, postId, canDelete, canReply, onCh
       </div>
       {replying && (
         <div className="ml-6 mt-3">
-          <CommentForm postId={postId} parentId={comment.id} label="Your reply" onSaved={() => { setReplying(false); onChanged() }} onCancel={() => setReplying(false)} />
+          <CommentForm postId={postId} basePath={basePath} parentId={comment.id} label="Your reply" onSaved={() => { setReplying(false); onChanged() }} onCancel={() => setReplying(false)} />
         </div>
       )}
       {comment.replies?.length > 0 && (
         <ul className="ml-6 mt-3 space-y-3 border-l-2 border-slate/15 pl-4" aria-label="Replies">
           {comment.replies.map((r) => (
             <li key={r.id}>
-              <CommentItem comment={r} postId={postId} canDelete={canDelete} canReply={false} onChanged={onChanged} />
+              <CommentItem comment={r} postId={postId} basePath={basePath} canDelete={canDelete} canReply={false} onChanged={onChanged} />
             </li>
           ))}
         </ul>

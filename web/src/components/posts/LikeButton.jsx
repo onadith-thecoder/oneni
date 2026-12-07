@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { api, apiError } from '../../lib/api.js'
 import Button from '../ui/Button.jsx'
 
-export default function LikeButton({ postId, initialLiked, initialCount, isMine }) {
+export default function LikeButton({ postId, initialLiked, initialCount, isMine, basePath = '/posts' }) {
   const [liked, setLiked] = useState(initialLiked)
   const [count, setCount] = useState(initialCount)
   const [busy, setBusy] = useState(false)
@@ -11,7 +11,7 @@ export default function LikeButton({ postId, initialLiked, initialCount, isMine 
   async function toggle() {
     setBusy(true); setError(null)
     try {
-      const { data } = liked ? await api.delete(`/posts/${postId}/like`) : await api.put(`/posts/${postId}/like`)
+      const { data } = liked ? await api.delete(`${basePath}/${postId}/like`) : await api.put(`${basePath}/${postId}/like`)
       setLiked(data.liked)
       setCount(data.likes_count)
     } catch (err) {

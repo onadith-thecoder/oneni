@@ -13,6 +13,8 @@ const statusNames = {
   published: 'Published',
   removed: 'Removed',
   active: 'Active',
+  accepted: 'Accepted',
+  declined: 'Declined',
 }
 
 export function statusLabel(status) {

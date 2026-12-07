@@ -11,6 +11,7 @@ import ReportButton from '../components/posts/ReportButton.jsx'
 import RatingForm from '../components/posts/RatingForm.jsx'
 import VersionReviewCard from '../components/posts/VersionReviewCard.jsx'
 import LikeButton from '../components/posts/LikeButton.jsx'
+import RepostPanel from '../components/posts/RepostPanel.jsx'
 import VersionHistory from '../components/posts/VersionHistory.jsx'
 
 export default function PostPage() {
@@ -101,6 +102,10 @@ function PostView({ post, onReload }) {
           {post.rating.feedback && <p className="mt-1 whitespace-pre-line">{post.rating.feedback}</p>}
           <p className="mt-1 text-xs text-slate">Only you and the supervisor can see this.</p>
         </Card>
+      )}
+
+      {post.status === 'active' && v && (post.is_mine || user.role === 'supervisor') && (
+        <RepostPanel postId={post.id} canManage={user.role === 'supervisor'} />
       )}
 
       <div className="flex flex-wrap items-center gap-4">
