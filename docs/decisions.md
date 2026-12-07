@@ -68,3 +68,12 @@ Supervisor tools show only to the room's owner, and the API still checks ownersh
 Pasted email lists are cleaned on screen (lower-case, no duplicates, invalid ones refused) before one request is sent.
 Removing a member also removes their approved email, so the supervisor decides explicitly whether a student may come back.
 Approving or rejecting an edit can be done from the review queue or from the post page, and the student is told by email in both cases.
+The admin reviews documents and the video side by side, one applicant at a time. The video loads only when the admin presses a button, so every viewing is deliberate and audited.
+Documents are fetched with the admin's login and shown from a temporary in-browser address, never from a public link.
+Approval needs a ticked confirmation and complete documents, and the API repeats the checks.
+The automatic video check is shown as help only, and the admin makes the decision.
+After a failed or stale decision, the screen reloads the real state (same rule as the supervisor screens).
+A post becomes public only when the supervisor shares it. The screen asks first and says what stays private, and the supervisor can withdraw it.
+Whether a post is shared is found by asking the public endpoint, so the screen can never disagree with the API's own rule.
+Accepting a contact request asks first, because it shares the supervisor's email with the expert. Students' emails are never shared.
+Public comments and likes reuse the room components with a different base path, so both follow the same validation rules.

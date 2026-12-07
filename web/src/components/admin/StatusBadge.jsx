@@ -7,6 +7,9 @@ const styles = {
   active: 'border-teal-text text-teal-text',
   accepted: 'border-teal-text text-teal-text',
   declined: 'border-slate text-slate',
+  sent: 'border-teal-text text-teal-text',
+  queued: 'border-slate text-slate',
+  failed: 'border-danger text-danger',
   pending: 'border-ink text-ink',
   open: 'border-ink text-ink',
   draft: 'border-slate text-slate',
@@ -15,7 +18,7 @@ const styles = {
   suspended: 'border-danger text-danger',
   removed: 'border-danger text-danger',
 }
-const symbols = { accepted: '✓', declined: '✕', approved: '✓', published: '✓', resolved: '✓', active: '✓', rejected: '✕', suspended: '✕', removed: '✕' }
+const symbols = { sent: '✓', failed: '✕', accepted: '✓', declined: '✕', approved: '✓', published: '✓', resolved: '✓', active: '✓', rejected: '✕', suspended: '✕', removed: '✕' }
 
 // A word and a symbol, never colour alone.
 export default function StatusBadge({ status }) {

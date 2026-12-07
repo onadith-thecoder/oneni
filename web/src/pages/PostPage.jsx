@@ -11,6 +11,7 @@ import ReportButton from '../components/posts/ReportButton.jsx'
 import RatingForm from '../components/posts/RatingForm.jsx'
 import VersionReviewCard from '../components/posts/VersionReviewCard.jsx'
 import LikeButton from '../components/posts/LikeButton.jsx'
+import PaperSection from '../components/posts/PaperSection.jsx'
 import RepostPanel from '../components/posts/RepostPanel.jsx'
 import VersionHistory from '../components/posts/VersionHistory.jsx'
 
@@ -115,6 +116,8 @@ function PostView({ post, onReload }) {
           <ButtonLink to={`/app/posts/${post.id}/edit`} variant="outline">Edit (send a new version)</ButtonLink>
         )}
       </div>
+
+      {privileged && post.status === 'active' && <PaperSection postId={post.id} isAuthor={post.is_mine && user.role === 'student'} />}
 
       <CommentsSection postId={post.id} canComment={!archived && post.status === 'active'} onCountChange={onReload} />
 

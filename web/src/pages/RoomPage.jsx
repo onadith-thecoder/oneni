@@ -7,6 +7,7 @@ import { roomSummary } from '../lib/rooms.js'
 import Alert from '../components/ui/Alert.jsx'
 import Button from '../components/ui/Button.jsx'
 import Card from '../components/ui/Card.jsx'
+import BoardsTab from '../components/rooms/BoardsTab.jsx'
 import ApprovedEmailsTab from '../components/rooms/ApprovedEmailsTab.jsx'
 import ReviewQueueTab from '../components/rooms/ReviewQueueTab.jsx'
 import ChatTab from '../components/rooms/ChatTab.jsx'
@@ -20,6 +21,7 @@ const TABS = [
   { key: 'overview', label: 'Overview' },
   { key: 'posts', label: 'Posts' },
   { key: 'queue', label: 'Review queue', ownerOnly: true },
+  { key: 'boards', label: 'Monthly boards' },
   { key: 'chat', label: 'Chat' },
   { key: 'members', label: 'Members' },
   { key: 'resources', label: 'Resources' },
@@ -103,6 +105,7 @@ export default function RoomPage() {
         </div>
       )}
       {tab === 'posts' && <PostsTab roomId={room.id} archived={archived} />}
+      {tab === 'boards' && <BoardsTab roomId={room.id} isOwner={isOwner} />}
       {tab === 'chat' && <ChatTab roomId={room.id} />}
       {tab === 'queue' && <ReviewQueueTab roomId={room.id} />}
       {tab === 'members' && <MembersTab roomId={room.id} isOwner={isOwner} />}

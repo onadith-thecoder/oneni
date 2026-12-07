@@ -15,6 +15,9 @@ const statusNames = {
   active: 'Active',
   accepted: 'Accepted',
   declined: 'Declined',
+  queued: 'Sending',
+  sent: 'Sent',
+  failed: 'Not sent',
 }
 
 export function statusLabel(status) {
