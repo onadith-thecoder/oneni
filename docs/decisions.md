@@ -77,3 +77,7 @@ A post becomes public only when the supervisor shares it. The screen asks first 
 Whether a post is shared is found by asking the public endpoint, so the screen can never disagree with the API's own rule.
 Accepting a contact request asks first, because it shares the supervisor's email with the expert. Students' emails are never shared.
 Public comments and likes reuse the room components with a different base path, so both follow the same validation rules.
+Papers are emailed to the supervisor and never stored, and the log keeps only the file name, method, date and delivery status.
+Paper rules (type, size, Google link only) are checked on screen before sending and again by the API.
+Boards are published in one step. Scores are shown only to the room's supervisor, and removed posts are shown as removed, not hidden.
+A month that already has a board can't be chosen, so the supervisor deletes the board deliberately before publishing it again.

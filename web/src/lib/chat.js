@@ -11,9 +11,4 @@ export function mergeMessages(existing, incoming) {
   return [...existing, ...fresh].sort((a, b) => a.id - b.id)
 }
 
-export function formatTime(value) {
-  if (!value) return ''
-  const d = new Date(value)
-  if (Number.isNaN(d.getTime())) return ''
-  return d.toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' })
-}
+export { formatChatTime as formatTime } from './time.js'

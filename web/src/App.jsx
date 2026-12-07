@@ -73,7 +73,7 @@ export default function App() {
         <Route path="reset-password" element={<ResetPassword />} />
         <Route path="reset-password/:token" element={<ResetPassword />} />
         <Route path="email-verified" element={<EmailVerified />} />
-        <Route path="design" element={<Design />} />
+        {import.meta.env.DEV && <Route path="design" element={<Design />} />}
 
         <Route path="app" element={<RequireAuth />}>
           <Route index element={<AppHome />} />

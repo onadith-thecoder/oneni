@@ -1,10 +1,5 @@
-const dateFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium' })
-
-export function formatDate(value) {
-  if (!value) return ''
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? '' : dateFormat.format(date)
-}
+// Dates and times come from time.js, so everything is shown in Sri Lanka time.
+export { formatDate, formatDateTime } from './time.js'
 
 const roleNames = { student: 'Student', supervisor: 'Supervisor', industry_expert: 'Industry expert', admin: 'Admin' }
 
@@ -24,12 +19,4 @@ export function asList(data, key) {
 
 export function asItem(data) {
   return data?.data ?? data?.item ?? data?.news ?? data
-}
-
-const dateTimeFormat = new Intl.DateTimeFormat('en-GB', { dateStyle: 'medium', timeStyle: 'short' })
-
-export function formatDateTime(value) {
-  if (!value) return ''
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? '' : dateTimeFormat.format(date)
 }
