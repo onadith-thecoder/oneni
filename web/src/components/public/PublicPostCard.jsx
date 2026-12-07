@@ -1,30 +1,49 @@
-import { Link } from 'react-router-dom'
-import { formatDate } from '../../lib/format.js'
+import { useState } from 'react'
+import useAuth from '../../context/useAuth.js'
+import SocialPostCard from '../posts/SocialPostCard.jsx'
 import StatusBadge from '../admin/StatusBadge.jsx'
-import Card from '../ui/Card.jsx'
+import ContactRequestForm from './ContactRequestForm.jsx'
 
-export default function PublicPostCard({ post, showMyRequest = false }) {
+// A shared post on the public dashboard, as a social-feed card. Only industry experts get the "ask to get in touch" icon.
+export default function PublicPostCard({ post }) {
+  const { user } = useAuth()
+  const isExpert = user.role === 'industry_expert'
+  const [sent, setSent] = useState(false)
   const v = post.version
-  const thumb = v?.images?.[0]?.url
+  const request = sent ? 'pending' : post.my_contact_request
+
+  const chips = []
+  if (post.subject) chips.push({ text: post.subject, tone: 'teal' })
+  chips.push({ text: `Shared by ${post.reposted_by}`, tone: 'violet' })
+
+  const extras = []
+  if (isExpert && !request) {
+    extras.push({
+      key: 'contact',
+      icon: 'mail',
+      label: 'Ask to get in touch',
+      panel: (close) => <ContactRequestForm postId={post.id} onSent={() => { setSent(true); close() }} />,
+    })
+  }
+
   return (
-    <Card>
-      <div className="flex gap-4">
-        {thumb && <img src={thumb} alt="" className="hidden h-24 w-24 shrink-0 rounded-lg object-cover sm:block" loading="lazy" />}
-        <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-bold">
-            <Link to={`/app/public/${post.id}`} className="underline decoration-teal decoration-2 underline-offset-4 hover:text-teal-text">{v?.title ?? 'Untitled'}</Link>
-          </h2>
-          {v && <p className="mt-1 line-clamp-2 whitespace-pre-line text-sm text-slate">{v.short_description}</p>}
-          <p className="mt-2 text-xs text-slate">
-            By <span className="font-semibold text-ink">{post.author}</span> · {post.subject} · shared by {post.reposted_by} on {formatDate(post.reposted_at)}
-            {' · '}{post.likes_count} {post.likes_count === 1 ? 'like' : 'likes'} · {post.comments_count} {post.comments_count === 1 ? 'comment' : 'comments'}
-          </p>
-          {post.note && <p className="mt-2 text-sm italic">"{post.note}"</p>}
-          {showMyRequest && post.my_contact_request && (
-            <p className="mt-2 flex items-center gap-2 text-sm">Your contact request: <StatusBadge status={post.my_contact_request} /></p>
-          )}
-        </div>
-      </div>
-    </Card>
+    <SocialPostCard
+      title={v?.title ?? 'Untitled'}
+      to={`/app/public/${post.id}`}
+      author={post.author}
+      date={post.reposted_at}
+      chips={chips}
+      note={post.note}
+      description={v?.short_description}
+      images={v?.images ?? []}
+      like={{ postId: post.id, basePath: '/public/posts', liked: post.liked_by_me, count: post.likes_count, isMine: post.is_mine }}
+      comments={{ postId: post.id, basePath: '/public/posts', count: post.comments_count, canComment: true }}
+      extras={extras}
+      reportId={post.is_mine ? undefined : post.id}
+    >
+      {isExpert && request && (
+        <p className="mt-3 flex items-center gap-2 text-sm font-semibold">Your contact request: <StatusBadge status={request} /></p>
+      )}
+    </SocialPostCard>
   )
 }

@@ -4,6 +4,7 @@ import useAuth from '../context/useAuth.js'
 import useFetch from '../lib/useFetch.js'
 import { formatDate } from '../lib/format.js'
 import StatusBadge from '../components/admin/StatusBadge.jsx'
+import ImageGallery from '../components/posts/ImageGallery.jsx'
 import CommentsSection from '../components/posts/CommentsSection.jsx'
 import LikeButton from '../components/posts/LikeButton.jsx'
 import ReportButton from '../components/posts/ReportButton.jsx'
@@ -48,16 +49,7 @@ function PublicPostView({ post, onReload }) {
           <>
             <p className="mt-4 whitespace-pre-line break-words text-lg">{v.short_description}</p>
             {v.images?.length > 0 && (
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2" aria-label="Images">
-                {v.images.map((img, i) => (
-                  <li key={img.id}>
-                    <a href={img.url} target="_blank" rel="noopener noreferrer">
-                      <img src={img.url} alt={`Image ${i + 1} of ${v.title}`} className="w-full rounded-lg border border-slate/15 object-cover" loading="lazy" />
-                      <span className="sr-only">Open image {i + 1} in a new tab</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-4 overflow-hidden rounded-2xl"><ImageGallery images={v.images} title={v.title} tall /></div>
             )}
             {/^https?:\/\//.test(v.abstract_url ?? '') ? (
               <p className="mt-4"><a href={v.abstract_url} target="_blank" rel="noopener noreferrer" className="font-semibold text-teal-text underline">Open the abstract<span className="sr-only"> (opens in a new tab)</span></a></p>
@@ -81,7 +73,7 @@ function PublicPostView({ post, onReload }) {
 
       <div className="flex flex-wrap items-center gap-4">
         <LikeButton key={post.id} postId={post.id} basePath="/public/posts" initialLiked={post.liked_by_me} initialCount={post.likes_count} isMine={post.is_mine} />
-        {!post.is_mine && <ReportButton targetType="post" targetId={post.id} label="Report this post" />}
+        {!post.is_mine && <ReportButton iconOnly targetType="post" targetId={post.id} label="Report this post" />}
       </div>
 
       <CommentsSection postId={post.id} basePath="/public/posts" canComment onCountChange={onReload} />

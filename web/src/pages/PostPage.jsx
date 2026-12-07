@@ -6,6 +6,7 @@ import { formatDate } from '../lib/format.js'
 import Alert from '../components/ui/Alert.jsx'
 import ButtonLink from '../components/ui/ButtonLink.jsx'
 import Card from '../components/ui/Card.jsx'
+import ImageGallery from '../components/posts/ImageGallery.jsx'
 import CommentsSection from '../components/posts/CommentsSection.jsx'
 import ReportButton from '../components/posts/ReportButton.jsx'
 import RatingForm from '../components/posts/RatingForm.jsx'
@@ -60,16 +61,7 @@ function PostView({ post, onReload }) {
           <>
             <p className="mt-4 whitespace-pre-line break-words text-lg">{v.short_description}</p>
             {v.images.length > 0 && (
-              <ul className="mt-4 grid gap-3 sm:grid-cols-2" aria-label="Images">
-                {v.images.map((img, i) => (
-                  <li key={img.id}>
-                    <a href={img.url} target="_blank" rel="noopener noreferrer">
-                      <img src={img.url} alt={`Image ${i + 1} of ${v.title}`} className="w-full rounded-lg border border-slate/15 object-cover" loading="lazy" />
-                      <span className="sr-only">Open image {i + 1} in a new tab</span>
-                    </a>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-4 overflow-hidden rounded-2xl"><ImageGallery images={v.images} title={v.title} tall /></div>
             )}
             {/^https?:\/\//.test(v.abstract_url ?? '') ? (
               <p className="mt-4">
@@ -111,7 +103,7 @@ function PostView({ post, onReload }) {
 
       <div className="flex flex-wrap items-center gap-4">
         <LikeButton key={post.id} postId={post.id} initialLiked={post.liked_by_me} initialCount={post.likes_count} isMine={post.is_mine} />
-        {!post.is_mine && <ReportButton targetType="post" targetId={post.id} label="Report this post" />}
+        {!post.is_mine && <ReportButton iconOnly targetType="post" targetId={post.id} label="Report this post" />}
         {post.is_mine && !archived && post.status === 'active' && user.role === 'student' && (
           <ButtonLink to={`/app/posts/${post.id}/edit`} variant="outline">Edit (send a new version)</ButtonLink>
         )}

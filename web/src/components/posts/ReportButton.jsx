@@ -3,11 +3,12 @@ import { api, apiError } from '../../lib/api.js'
 import { hasTags } from '../../lib/posts.js'
 import Alert from '../ui/Alert.jsx'
 import Button from '../ui/Button.jsx'
+import IconButton from '../ui/IconButton.jsx'
 import Modal from '../ui/Modal.jsx'
 import Textarea from '../ui/Textarea.jsx'
 
 // Lets someone tell the admin about a post or comment that breaks the rules.
-export default function ReportButton({ targetType, targetId, label = 'Report' }) {
+export default function ReportButton({ targetType, targetId, label = 'Report', iconOnly = false, small = false }) {
   const [open, setOpen] = useState(false)
   const [reason, setReason] = useState('')
   const [error, setError] = useState(null)
@@ -40,7 +41,9 @@ export default function ReportButton({ targetType, targetId, label = 'Report' })
 
   return (
     <>
-      <Button variant="outline" onClick={() => { setDone(null); setOpen(true) }}>{label}</Button>
+      {iconOnly
+        ? <IconButton icon="flag" label={label} small={small} onClick={() => { setDone(null); setOpen(true) }} className="text-slate hover:text-pink-text" />
+        : <Button variant="outline" onClick={() => { setDone(null); setOpen(true) }}>{label}</Button>}
       {done && <span role="status" className="text-sm font-semibold text-teal-text">{done}</span>}
       <Modal open={open} onClose={close} title={`Report this ${targetType}`}>
         <form onSubmit={submit} className="mt-3 space-y-4" noValidate>

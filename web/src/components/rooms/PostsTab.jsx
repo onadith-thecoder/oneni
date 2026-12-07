@@ -27,8 +27,8 @@ export default function PostsTab({ roomId, archived }) {
         }
         return (
           <>
-            <ul className="space-y-4" aria-label="Posts">
-              {posts.map((p) => <li key={p.id}><PostCard post={p} /></li>)}
+            <ul className="mx-auto max-w-2xl space-y-6" aria-label="Posts">
+              {posts.map((p) => <li key={p.id}><PostCard post={p} archived={archived} /></li>)}
             </ul>
             <Pagination page={info.page} lastPage={info.lastPage} onChange={setPage} />
           </>

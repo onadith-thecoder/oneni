@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { api, apiError } from '../../lib/api.js'
 import { formatDate } from '../../lib/format.js'
 import Button from '../ui/Button.jsx'
+import IconButton from '../ui/IconButton.jsx'
 import ReportButton from './ReportButton.jsx'
 import CommentForm from './CommentForm.jsx'
 
@@ -36,9 +37,9 @@ export default function CommentItem({ comment, postId, canDelete, canReply, onCh
         <p className="mt-2 whitespace-pre-line break-words">{comment.body}</p>
         {error && <p role="alert" className="mt-2 text-sm font-medium text-danger">{error}</p>}
         <div className="mt-3 flex flex-wrap items-center gap-2">
-          {canReply && !comment.parent_id && !replying && <Button variant="outline" onClick={() => setReplying(true)}>Reply</Button>}
-          {!comment.is_mine && <ReportButton targetType="comment" targetId={comment.id} />}
-          {mayDelete && !confirming && <Button variant="outline" onClick={() => setConfirming(true)}>Delete</Button>}
+          {canReply && !comment.parent_id && !replying && <IconButton icon="reply" label="Reply" onClick={() => setReplying(true)} className="text-slate hover:text-violet-text" />}
+          {!comment.is_mine && <ReportButton targetType="comment" targetId={comment.id} iconOnly />}
+          {mayDelete && !confirming && <IconButton icon="trash" label="Delete" onClick={() => setConfirming(true)} className="text-slate hover:text-danger" />}
           {confirming && (
             <>
               <span className="text-sm font-semibold">Delete this comment{!comment.parent_id ? ' and its replies' : ''}?</span>

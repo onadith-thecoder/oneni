@@ -1,34 +1,42 @@
-import { Link } from 'react-router-dom'
-import { formatDate } from '../../lib/format.js'
-import Card from '../ui/Card.jsx'
+import useAuth from '../../context/useAuth.js'
+import RepostPanel from './RepostPanel.jsx'
+import SocialPostCard from './SocialPostCard.jsx'
 
-export default function PostCard({ post }) {
+// A post in a room, as a social-feed card. Only the supervisor gets the extra "share on the public dashboard" icon.
+export default function PostCard({ post, archived = false }) {
+  const { user } = useAuth()
   const v = post.version
-  const thumb = v?.images?.[0]?.url
+  const active = post.status === undefined || post.status === 'active'
+
+  const chips = []
+  if (!v) chips.push({ text: 'Waiting for approval', tone: 'gold' })
+  if (post.pending_version) chips.push({ text: 'An edit is waiting for approval', tone: 'gold' })
+  if (v?.version_no > 1) chips.push({ text: `Version ${v.version_no}`, tone: 'violet' })
+
+  const extras = []
+  if (user.role === 'supervisor' && active && v) {
+    extras.push({
+      key: 'share',
+      icon: 'repost',
+      label: 'Share on the public dashboard',
+      panel: () => <RepostPanel postId={post.id} canManage />,
+    })
+  }
+
   return (
-    <Card>
-      <div className="flex gap-4">
-        {thumb && <img src={thumb} alt="" className="hidden h-24 w-24 shrink-0 rounded-lg object-cover sm:block" loading="lazy" />}
-        <div className="min-w-0 flex-1">
-          <h2 className="text-lg font-bold">
-            <Link to={`/app/posts/${post.id}`} className="underline decoration-teal decoration-2 underline-offset-4 hover:text-teal-text">
-              {v?.title ?? 'Waiting for approval'}
-            </Link>
-          </h2>
-          {v ? (
-            <p className="mt-1 line-clamp-2 whitespace-pre-line text-sm text-slate">{v.short_description}</p>
-          ) : (
-            <p className="mt-1 text-sm text-slate">The supervisor has not approved this post yet.</p>
-          )}
-          <p className="mt-2 text-xs text-slate">
-            By <span className="font-semibold text-ink">{post.author.display_name}</span> · {formatDate(post.created_at)}
-            {' · '}{post.likes_count} {post.likes_count === 1 ? 'like' : 'likes'} · {post.comments_count} {post.comments_count === 1 ? 'comment' : 'comments'}
-          </p>
-          {post.pending_version && (
-            <p className="mt-2 inline-block rounded-full border border-gold px-2 py-0.5 text-xs font-semibold">An edit is waiting for approval</p>
-          )}
-        </div>
-      </div>
-    </Card>
+    <SocialPostCard
+      title={v?.title ?? 'Waiting for approval'}
+      to={`/app/posts/${post.id}`}
+      author={post.author.display_name}
+      date={post.created_at}
+      chips={chips}
+      note={v ? null : 'The supervisor has not approved this post yet.'}
+      description={v?.short_description}
+      images={v?.images ?? []}
+      like={{ postId: post.id, basePath: '/posts', liked: post.liked_by_me, count: post.likes_count, isMine: post.is_mine }}
+      comments={{ postId: post.id, basePath: '/posts', count: post.comments_count, canComment: !archived && active && Boolean(v) }}
+      extras={extras}
+      reportId={post.is_mine ? undefined : post.id}
+    />
   )
 }
