@@ -81,3 +81,5 @@ Papers are emailed to the supervisor and never stored, and the log keeps only th
 Paper rules (type, size, Google link only) are checked on screen before sending and again by the API.
 Boards are published in one step. Scores are shown only to the room's supervisor, and removed posts are shown as removed, not hidden.
 A month that already has a board can't be chosen, so the supervisor deletes the board deliberately before publishing it again.
+Posts shown as social cards; extras (contact, repost) only for industry experts and supervisors. Pictures open in a blurred viewer. Icons replace words, each with a text label for screen readers. No new libraries added.
+Pages are loaded when opened. An automated scan (axe-core) of 39 screens and a keyboard test are clean.

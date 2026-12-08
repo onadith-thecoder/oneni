@@ -156,6 +156,7 @@ Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
             Route::get('/rooms/{room}/messages', [MessageController::class, 'index'])->middleware('throttle:chat-read');
             Route::post('/rooms/{room}/messages', [MessageController::class, 'store'])->middleware('throttle:chat-send');
             Route::delete('/rooms/{room}/messages/{message}', [MessageController::class, 'destroy']);
+            Route::post('/rooms/{room}/messages/{message}/report', [\App\Http\Controllers\Api\MessageReportController::class, 'store'])->middleware('throttle:10,1');
         });
 
         // Feedback
@@ -239,6 +240,7 @@ Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
             // reports
             Route::get('/reports', [AdminReportController::class, 'index']);
             Route::post('/reports/{report}/dismiss', [AdminReportController::class, 'dismiss']);
+            Route::get('/reports/{report}/context', [\App\Http\Controllers\Api\Admin\ReportController::class, 'context'])->middleware('throttle:60,1');
             Route::post('/reports/{report}/resolve', [AdminReportController::class, 'resolve']);
 
             // news

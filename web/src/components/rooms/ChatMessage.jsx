@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { api, apiError } from '../../lib/api.js'
 import { formatTime } from '../../lib/chat.js'
 import Button from '../ui/Button.jsx'
+import ReportMessageButton from './ReportMessageButton.jsx'
 
 // Message text is plain text. React never turns it into HTML.
 export default function ChatMessage({ roomId, message, canDelete, onDeleted }) {
@@ -30,9 +31,10 @@ export default function ChatMessage({ roomId, message, canDelete, onDeleted }) {
         </p>
         <p className="mt-1 whitespace-pre-line break-words">{message.message}</p>
         {error && <p role="alert" className="mt-1 text-sm font-medium text-danger">{error}</p>}
-        {canDelete && (
+        {(canDelete || !message.mine) && (
           <div className="mt-2 flex flex-wrap items-center gap-2">
-            {!confirming ? (
+            {!message.mine && <ReportMessageButton roomId={roomId} messageId={message.id} />}
+            {canDelete && (!confirming ? (
               <button type="button" onClick={() => setConfirming(true)} className="text-xs font-semibold text-slate underline">Delete</button>
             ) : (
               <>
@@ -40,7 +42,7 @@ export default function ChatMessage({ roomId, message, canDelete, onDeleted }) {
                 <Button variant="danger" onClick={remove} disabled={busy}>{busy ? 'Deleting...' : 'Yes'}</Button>
                 <Button variant="outline" onClick={() => setConfirming(false)} disabled={busy}>No</Button>
               </>
-            )}
+            ))}
           </div>
         )}
       </div>
