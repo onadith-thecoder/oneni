@@ -10,3 +10,5 @@ Artisan::command('inspire', function () {
 Schedule::command('documents:purge')->daily();
 Schedule::command('videos:purge')->daily();
 Schedule::command('audit:purge')->daily();
+
+\Illuminate\Support\Facades\Schedule::command('moderation:purge')->daily();

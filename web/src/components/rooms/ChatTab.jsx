@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import useAuth from '../../context/useAuth.js'
 import { api, apiError } from '../../lib/api.js'
 import { PAGE_SIZE, POLL_MS, mergeMessages } from '../../lib/chat.js'
@@ -144,6 +145,12 @@ export default function ChatTab({ roomId }) {
           </ul>
         )}
       </div>
+
+      <p className="text-xs text-slate">
+        Be kind in this chat. Any member can report a message with the flag button. The ONENI administrator cannot browse this chat:
+        they can read only a message that was reported, and up to two messages before and after it.{' '}
+        <Link to="/privacy" className="font-semibold text-teal-text underline">Privacy Policy</Link>
+      </p>
 
       {archived ? (
         <Alert kind="info">This room is archived, so the chat is read-only.</Alert>
