@@ -6,6 +6,7 @@ import Button from './ui/Button.jsx'
 import ButtonLink from './ui/ButtonLink.jsx'
 import LogoBadge from './LogoBadge.jsx'
 import Marquee from './Marquee.jsx'
+import PolicyNotice from './PolicyNotice.jsx'
 import SocialLinks from './SocialLinks.jsx'
 import StoryDialog from './StoryDialog.jsx'
 
@@ -115,6 +116,7 @@ export default function Layout() {
         </div>
       </footer>
       <StoryDialog open={storyOpen} onClose={() => setStoryOpen(false)} />
+      <PolicyNotice />
     </div>
   )
 }

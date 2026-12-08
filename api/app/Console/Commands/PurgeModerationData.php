@@ -2,20 +2,23 @@
 
 namespace App\Console\Commands;
 
+use App\Models\PolicyAcknowledgement;
 use App\Models\Report;
 use Illuminate\Console\Command;
 
 /**
  * Keeps moderation data only as long as the Privacy Policy says (section 6):
  *  - the saved copy of a reported message is erased 30 days after the report is closed;
- *  - the report itself is deleted 12 months after it is closed.
+ *  - the report itself is deleted 12 months after it is closed;
+ *  - the IP address and browser saved with an "I agree" to a policy update are erased after 12 months
+ *    (the proof that the person agreed, with its date, stays).
  * Open reports are never touched.
  */
 class PurgeModerationData extends Command
 {
     protected $signature = 'moderation:purge';
 
-    protected $description = 'Erase saved chat text and old closed reports after their retention period';
+    protected $description = 'Erase saved chat text, old closed reports and old agreement details after their retention period';
 
     public function handle(): int
     {
@@ -32,7 +35,11 @@ class PurgeModerationData extends Command
             ->where('handled_at', '<', $reportCutoff)
             ->delete();
 
-        $this->info("Erased {$texts} saved message texts and deleted {$reports} old reports.");
+        $scrubbed = PolicyAcknowledgement::where('accepted_at', '<', $reportCutoff)
+            ->where(fn ($q) => $q->whereNotNull('ip_address')->orWhereNotNull('user_agent'))
+            ->update(['ip_address' => null, 'user_agent' => null]);
+
+        $this->info("Erased {$texts} saved message texts, deleted {$reports} old reports and cleared {$scrubbed} old agreement details.");
 
         return self::SUCCESS;
     }

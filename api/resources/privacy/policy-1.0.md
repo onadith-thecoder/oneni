@@ -1,6 +1,6 @@
 # ONENI Privacy Policy
 
-**Version 1.0 (draft for supervisor review)  |  Effective: on go-live  |  Last reviewed: 8 December 2026**
+**Version 1.0  |  Effective: on go-live  |  Last reviewed: 8 December 2026**
 
 ONENI (Think | Research | Grow) is a supervisor-guided platform where school students and university freshers share research and receive feedback. This policy explains what personal data we collect, why, who can see it, how long we keep it, and what rights you have. It is written in plain language on purpose. If something is unclear, contact us (section 14) before you agree.
 
@@ -15,7 +15,7 @@ ONENI (Think | Research | Grow) is a supervisor-guided platform where school stu
 
 ## 2. Who is responsible for your data
 
-The controller of your personal data is **ONENI**, a final-year Software Engineering project (B.Eng (Hons), Canterbury Christ Church University, delivered at Saegis Campus, Sri Lanka) developed by **Venuka Onadith**. Privacy contact: **[privacy contact email to be inserted before go-live]**.
+The controller of your personal data is **ONENI**, a final-year Software Engineering project (B.Eng (Hons), Canterbury Christ Church University, delivered at Saegis Campus, Sri Lanka) developed by **P.H. Venuka Onadith**. Privacy contact: **onadhith@gmail.com**.
 
 ONENI is not a public authority and is not expected to process special categories of data on a large scale, so a statutory Data Protection Officer may not be required under section 20 of the Personal Data Protection Act. ONENI nevertheless names the privacy contact above and will review this point with the project supervisor.
 
@@ -38,6 +38,7 @@ ONENI is not a public authority and is not expected to process special categorie
 | Reports you make about posts, comments or chat messages | Moderation and safety | Legitimate interest (keeping the community safe, especially for children) |
 | A message that someone reports (a saved copy of its text and when it was sent, the reason category, and the administrator's decision) | Let the admin decide the report, show the reason for a removal, and handle a request for review | Legitimate interest (keeping the community safe, especially for children) |
 | The email we send you when a message of yours is removed | Tell you what was decided, why, and how to ask for a review | Legitimate interest; fairness to you |
+| Your "I agree" to a policy update (date, time, IP address and browser) | Keep proof that you were told about a change and agreed to it | Legitimate interest (proving consent); legal duty to keep consent records |
 | Security and audit logs (actions such as approvals, suspensions, document and video views, moderation actions, failed logins) and the IP address of those events | Protect accounts and investigate misuse | Legitimate interest; legal duty to keep systems secure |
 | Login tokens and password-reset tokens | Keep you logged in safely; reset a forgotten password | Needed to provide the service |
 
@@ -68,6 +69,7 @@ We do **not** ask for your date of birth, phone number, home address, national I
 | A reported chat message: the saved copy of its text | Until the report is closed and 30 more days (so you can ask for a review), then erased automatically. If the message is removed, it disappears from the chat at once |
 | Reports about posts, comments and chat messages (who reported, reason, decision) | 12 months after the report is closed, then deleted |
 | Audit and security logs | 12 months, then deleted (they contain no passwords, document contents or message text) |
+| Proof that you agreed to a policy update | The date and time are kept as proof of consent (and stay, without your name, if you delete your account). The IP address and browser saved with it are erased after 12 months |
 | Password-reset and email-verification links | Single use and expire quickly (60 minutes) |
 | Login tokens | Expire automatically; all are revoked when you change or reset your password, or when an account is suspended |
 
@@ -114,10 +116,8 @@ ONENI is also a research project. Any questionnaire or usability test about ONEN
 
 ## 13. Changes to this policy
 
-If we make an important change (for example a new purpose or a new provider), we will publish the new version, tell you, and ask you to accept it again before you continue. Older versions are kept so you can see what you agreed to and when.
+If we make an important change (for example a new purpose or a new provider), we will publish the new version, say what changed, and tell you in two ways: by email to the address on your account, and by a notice in ONENI the next time you log in (or straight away if you are already logged in). The notice has a link to the policy and two buttons. "I agree" saves your agreement. "Remind me later" shows the notice again the next time you log in. If you do not agree with a change, write to the privacy contact in section 14, or ask us to delete your account (section 9). Older versions are kept so you can see what you agreed to and when.
 
 ## 14. Contact
 
-Privacy contact: **[onadhith@gmail.com]**. Complaints: Data Protection Authority of Sri Lanka, First Floor, Block 5, BMICH, Bauddhaloka Mawatha, Colombo 07 (https://www.dpa.gov.lk).
-
-> Draft notice for review: this policy has been written from the laws and standards listed in the project's reference list and is not legal advice. Before go-live, the project supervisor (or a lawyer) should confirm the controller details, the privacy contact, the 12-month log and report periods, the 30-day retention of a reported message, the review process for removals, and the hosting location.
+Privacy contact: **onadhith@gmail.com**. Complaints: Data Protection Authority of Sri Lanka, First Floor, Block 5, BMICH, Bauddhaloka Mawatha, Colombo 07 (https://www.dpa.gov.lk).
