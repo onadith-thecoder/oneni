@@ -79,6 +79,8 @@ Route::get('/admin/videos/{video}/file', [AdminVideoController::class, 'file'])
 Route::middleware(['auth:sanctum', 'not.suspended'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/me', [AuthController::class, 'me']);
+    Route::get('/policy/status', [\App\Http\Controllers\Api\PolicyNoticeController::class, 'status'])->middleware('throttle:30,1');
+    Route::post('/policy/acknowledge', [\App\Http\Controllers\Api\PolicyNoticeController::class, 'acknowledge'])->middleware('throttle:10,1');
     
     // My data: access (export) and erasure / withdrawal of consent
     Route::get('/me/data-export', [PrivacyRightsController::class, 'export'])->middleware('throttle:3,60');
