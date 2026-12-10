@@ -7,7 +7,7 @@ ONENI (Think | Research | Grow) is a supervisor-guided platform where school stu
 ## 1. Summary in 30 seconds
 - We collect only what the platform needs: your name, email, institution, role, a password (stored only as a hash), your verification documents and a short verification video, and what you post or write on ONENI.
 - Your verification documents and video can be opened **only by the ONENI admin**, through private links that expire in 10 minutes. They are deleted 30 days after the admin decides.
-- Other users see only your first name and the first letter of your last name (for example "Nimal P.") and your role. Your email address is never shown to other users.
+- Other users see only your first name and the first letter of your last name (for example "Nimal P.") and your role. Your email address is never shown to other users without your supervisor's approval.
 - **Nobody reads your room chat in the background.** The admin can read a chat message only if a member reports it, and then only that message and up to two messages before and after it (section 5).
 - We do not sell your data, show advertisements or use advertising or analytics trackers.
 - You can ask to see, correct, export or delete your data, or withdraw your consent, at any time (section 9).
@@ -42,7 +42,7 @@ ONENI is not a public authority and is not expected to process special categorie
 | Security and audit logs (actions such as approvals, suspensions, document and video views, moderation actions, failed logins) and the IP address of those events | Protect accounts and investigate misuse | Legitimate interest; legal duty to keep systems secure |
 | Login tokens and password-reset tokens | Keep you logged in safely; reset a forgotten password | Needed to provide the service |
 
-We do **not** ask for your date of birth, phone number, home address, national ID number (except as a visible document you choose to upload for verification), or any health, political or religious information. Please do not put such information in posts or chat.
+Full dates of birth are not collected, the platform collects an age-bracket confirmation (under 16 vs. 16 and over) during registration to enforce parental consent rules, phone number, home address, national ID number (except as a visible document you choose to upload for verification), or any health, political or religious information. Please do not put such information in posts or chat.
 
 ## 5. Who can see your data
 - **Other users:** your display name, role, institution, profile photo (if added) and the content you post, only as allowed by the room or public-dashboard rules. Posts reach the public dashboard only after supervisor approval, and the public dashboard needs an approved login.
