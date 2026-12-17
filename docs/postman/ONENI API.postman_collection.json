@@ -60,7 +60,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{ \"email\": \"nimal@oneni.test\", \"password\": \"AnUjI10122002DEMO\" }",
+              "raw": "{ \"email\": \"nimal@oneni.test\", \"password\": \"{{demo_password}}\" }",
               "options": {
                 "raw": {
                   "language": "json"
@@ -158,7 +158,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{\"email\":\"dilan@oneni.test\", \"password\":\"password\"}",
+              "raw": "{\"email\":\"dilan@oneni.test\", \"password\":\"{{demo_password}}\"}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -324,7 +324,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{ \"email\": \"onadhith@gmail.com\", \"password\": \"AnUjI10122002ADMIN\" }",
+              "raw": "{ \"email\": \"{{admin_email}}\", \"password\": \"{{admin_password}}\" }",
               "options": {
                 "raw": {
                   "language": "json"
@@ -569,7 +569,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{ \"email\": \"kamal@oneni.test\", \"password\": \"AnUjI10122002DEMO\" }",
+              "raw": "{ \"email\": \"kamal@oneni.test\", \"password\": \"{{demo_password}}\" }",
               "options": {
                 "raw": {
                   "language": "json"
@@ -598,7 +598,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{ \"email\": \"nimal@oneni.test\", \"password\": \"AnUjI10122002DEMO\" }",
+              "raw": "{ \"email\": \"nimal@oneni.test\", \"password\": \"{{demo_password}}\" }",
               "options": {
                 "raw": {
                   "language": "json"
@@ -638,7 +638,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{ \"email\": \"ruwan@oneni.test\", \"password\": \"AnUjI10122002DEMO\" }",
+              "raw": "{ \"email\": \"ruwan@oneni.test\", \"password\": \"{{demo_password}}\" }",
               "options": {
                 "raw": {
                   "language": "json"
@@ -667,7 +667,7 @@
             "header": [],
             "body": {
               "mode": "raw",
-              "raw": "{ \"email\": \"sithmi@oneni.test\", \"password\": \"AnUjI10122002DEMO\" }",
+              "raw": "{ \"email\": \"sithmi@oneni.test\", \"password\": \"{{demo_password}}\" }",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2527,5 +2527,22 @@
         "type": "string"
       }
     ]
-  }
+  },
+  "variable": [
+    {
+      "key": "admin_email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "admin_password",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "demo_password",
+      "value": "",
+      "type": "string"
+    }
+  ]
 }
