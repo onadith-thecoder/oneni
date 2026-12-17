@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { storyEnding, storyParts, storyTitle } from '../config/story.js'
+import endLogo from '../assets/brand/Group 37.png'
 
 const SPEED = 32 // pixels per second
 
@@ -33,8 +34,16 @@ export default function StoryDialog({ open, onClose }) {
 function Content() {
   return (
     <div className="mx-auto max-w-lg px-6 text-center">
-      <p className="text-sm font-semibold uppercase tracking-[0.3em] text-teal" aria-hidden="true">ONENI</p>
-      <p className="mt-2 text-3xl font-extrabold text-gold" aria-hidden="true">{storyTitle}</p>
+      {/* Logo on a frosted glass panel with soft coloured glows behind it */}
+      <div className="relative mx-auto flex h-28 w-28 items-center justify-center" aria-hidden="true">
+        <span className="pointer-events-none absolute -left-3 top-2 h-16 w-16 rounded-full bg-teal/60 blur-2xl" />
+        <span className="pointer-events-none absolute -right-3 bottom-0 h-16 w-16 rounded-full bg-gold/60 blur-2xl" />
+        <span className="pointer-events-none absolute right-2 -top-2 h-12 w-12 rounded-full bg-violet/50 blur-2xl" />
+        <div className="relative flex h-24 w-24 items-center justify-center rounded-3xl border border-white/50 bg-white/75 shadow-xl ring-1 ring-white/30 backdrop-blur-xl">
+          <img src="/brand/oneni-mark.png" alt="" width="181" height="183" className="h-16 w-auto" />
+        </div>
+      </div>
+      <p className="mt-4 text-3xl font-extrabold text-gold" aria-hidden="true">{storyTitle}</p>
       {storyParts.map((part) => (
         <section key={part.heading} className="mt-12">
           <h3 className="text-xl font-bold text-teal">{part.heading}</h3>
@@ -44,10 +53,10 @@ function Content() {
         </section>
       ))}
       <section className="mb-4 mt-16">
-        <p className="text-2xl font-extrabold text-gold">★</p>
+        <img src={endLogo} alt="ONENI" width="825" height="360" className="mx-auto w-48 rounded-3xl shadow-lg ring-1 ring-white/20" />
         <p className="mt-3 text-2xl font-extrabold">{storyEnding.tagline}</p>
         <p className="mt-3 text-white/80">{storyEnding.credit}</p>
-        <p className="mt-10 text-sm font-semibold uppercase tracking-[0.4em] text-teal">The End</p>
+        <p className="mt-10 text-sm font-semibold uppercase tracking-[0.4em] text-teal">Thank You</p>
       </section>
     </div>
   )
