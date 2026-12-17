@@ -28,8 +28,9 @@ export const storyParts = [
     heading: 'Thank you',
     paragraphs: [
       'To my supervisor, Mr. Udaya Perera, for guidance, patience and honest feedback at every stage.',
-      'To my lecturers and the team at Saegis Campus, for everything they taught me.',
+      'To our lecturers at the Saegis Campus, for everything they taught us.',
       'To my family and friends, who tested every screen and never stopped believing in this idea.',
+      'Especially to my former teachers, thank you for your continued guidance, encouragement, and support in making this project a success.',
       'To every supervisor, student and supporter who helps ONENI grow.',
     ],
   },
