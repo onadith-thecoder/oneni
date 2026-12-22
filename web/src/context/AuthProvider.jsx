@@ -24,7 +24,7 @@ export default function AuthProvider({ children }) {
     return () => window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized)
   }, [])
 
-  // Used by login now and by registration later: both return { user, token }.
+  // Used by login and registration later: both return { user, token }.
   const signIn = useCallback((token, nextUser) => {
     tokenStore.set(token)
     setUser(nextUser)

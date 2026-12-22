@@ -1,4 +1,4 @@
-// Fill these in before go-live. Empty values are hidden on the pages (no broken placeholders).
+// Have to Update related contatc details rather than my personal contacts before go-live. until then Empty values are hidden on the pages (no broken placeholders).
 export const site = {
   contactEmail: '',
   privacyEmail: '',

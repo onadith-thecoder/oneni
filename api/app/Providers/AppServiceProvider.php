@@ -37,7 +37,7 @@ class AppServiceProvider extends ServiceProvider
             Limit::perMinute(30)->by($r->ip()),
         ]);
 
-        // Password reset links point at the React app (built later)
+        // Password reset links point at the React app
         ResetPassword::createUrlUsing(fn ($user, string $token) => config('app.frontend_url')
             .'/reset-password?token='.$token.'&email='.urlencode($user->getEmailForPasswordReset()));
 
