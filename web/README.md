@@ -1,16 +1,41 @@
-# React + Vite
+# ONENI web app
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The React front end of **ONENI** (*Think | Research | Grow*). It talks only to the ONENI API in the `api/` folder, so start the API first (see the main [README](../README.md)).
 
-Currently, two official plugins are available:
+## Run
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```
+npm install
+copy .env.example .env
+npm run dev
+```
 
-## React Compiler
+Open <http://localhost:5173>. `.env` has one setting:
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+| Variable | Default | Meaning |
+|---|---|---|
+| `VITE_API_URL` | `http://127.0.0.1:8000/api` | Address of the ONENI API |
 
-## Expanding the ESLint configuration
+The API's `FRONTEND_URL` (in `api/.env`) must match the address you open here, otherwise the browser blocks the requests.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Other commands
+
+| Command | Purpose |
+|---|---|
+| `npm run build` | Production build in `dist/` |
+| `npm run preview` | Serve the production build locally |
+| `npm run lint` | Check the code with ESLint |
+
+## Stack
+
+React 19, Vite, Tailwind CSS 4, React Router 7, Axios, react-markdown.
+
+## Folders
+
+```
+src/pages/        one file per screen (admin screens in pages/admin)
+src/components/   shared pieces (layout, dialogs, stars, post and room parts)
+src/context/      sign-in state
+src/lib/          API client and helpers
+src/config/       settings
+```
